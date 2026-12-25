@@ -1,0 +1,94 @@
+{
+  "manifest_version": "2.0",
+  "project": "GrowthLens",
+  "phase": "Phase 3 Complete - Real-World Dataset Acquisition Verified",
+  "generated_at_utc": "2026-12-25T17:10:00Z",
+  "datasets": {
+    "ga4_ecommerce": {
+      "source_type": "google_bigquery_public_dataset",
+      "dataset_id": "bigquery-public-data.ga4_obfuscated_sample_ecommerce",
+      "project_id": "radiant-octane-471913-t2",
+      "location": "US",
+      "billing_tier": "sandbox",
+      "read_only": true,
+      "description": "Obfuscated GA4 e-commerce event export from Google Merchandise Store",
+      "date_coverage": "2020-11-01 to 2021-01-31",
+      "distinct_event_dates": 92,
+      "table_pattern": "events_YYYYMMDD",
+      "table_count": 92,
+      "status": "ACQUIRED",
+      "blocker": null,
+      "source_url": "https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset",
+      "schema_url": "https://developers.google.com/analytics/bigquery/event-schema",
+      "local_paths": [
+        "data/raw/ga4/ga4_events_202011.parquet",
+        "data/raw/ga4/ga4_events_202012.parquet",
+        "data/raw/ga4/ga4_events_202101.parquet"
+      ],
+      "format": "parquet (pyarrow, snappy)",
+      "total_size_bytes": 371152703,
+      "total_size_mb": 353.96,
+      "total_dry_run_bytes_processed": 3583657854,
+      "row_count": 4295584,
+      "distinct_users": 270154,
+      "distinct_event_names": 17,
+      "purchase_events": 5692,
+      "purchase_revenue_usd": 362165.0,
+      "chunks": [
+        {
+          "month": "202011",
+          "path": "data/raw/ga4/ga4_events_202011.parquet",
+          "rows": 1472712,
+          "dates": 30,
+          "size_bytes": 123848452,
+          "sha256": "c467ba7220ec65709b4be99a5e422c3ed163252fddd30213cc7ec131d2036c58"
+        },
+        {
+          "month": "202012",
+          "path": "data/raw/ga4/ga4_events_202012.parquet",
+          "rows": 1612725,
+          "dates": 31,
+          "size_bytes": 144436908,
+          "sha256": "41a29236e232334a58dae0411322cb0e43209484f8c9ab772e4fab3f78ca7340"
+        },
+        {
+          "month": "202101",
+          "path": "data/raw/ga4/ga4_events_202101.parquet",
+          "rows": 1210147,
+          "dates": 31,
+          "size_bytes": 102867343,
+          "sha256": "2d17950d0d85f4a6ed93d916bb3017fbf182fddfeaede8c621b0d670c845ed22"
+        }
+      ],
+      "acquisition_manifest": "data/metadata/ga4_acquisition_manifest.json"
+    },
+    "cookie_cats_ab_test": {
+      "source_type": "public_github_mirror",
+      "source_url": "https://raw.githubusercontent.com/ryanschaub/Mobile-Games-A-B-Testing-with-Cookie-Cats/master/cookie_cats.csv",
+      "original_source": "Kaggle: Mobile Games A/B Testing with Cookie Cats (DataCamp project 184)",
+      "developer": "Tactile Entertainment",
+      "description": "A/B test: first game gate moved from level 30 to level 40; outcome is player retention",
+      "date_coverage": "Experiment period not explicitly documented (14-day post-install window)",
+      "table_pattern": "single CSV file",
+      "status": "ACQUIRED",
+      "blocker": null,
+      "source_format": "csv",
+      "local_path": "data/raw/experiments/cookie_cats.csv",
+      "size_bytes": 2707297,
+      "sha256": "5ab54d761fbddcd50de7b88e4eaf7837cba4569474f50c043a4d17ee342c46bd",
+      "row_count": 90189,
+      "columns": ["userid", "version", "sum_gamerounds", "retention_1", "retention_7"]
+    }
+  },
+  "acquisition_notes": {
+    "ga4": "Read-only BigQuery Sandbox queries in 3 monthly chunks via PyArrow/BigQuery Storage API. Dry runs executed prior to each chunk (total 3.584 GB processed). No paid billing enabled.",
+    "experiment": "Downloaded from public GitHub mirror. SHA-256 checksum recorded for integrity verification. No credentials required."
+  },
+  "data_governance": {
+    "no_synthetic_data": true,
+    "no_fabricated_records": true,
+    "ga4_and_experiment_independent": true,
+    "credentials_not_committed": true,
+    "no_paid_billing_activated": true
+  }
+}

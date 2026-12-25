@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: stg_ga4_events
+    description: >
+      Staged GA4 e-commerce events at raw event grain (4,295,584 rows).
+      Extracts key scalar event_params via DuckDB list_filter without row explosion.
+    columns:
+      - name: event_sk
+        description: Deterministic surrogate key ordered by date, timestamp, user, and event name.
+        tests:
+          - unique
+          - not_null
+      - name: event_date
+        description: Event date (DATE).
+        tests:
+          - not_null
+      - name: event_name
+        description: GA4 event name.
+        tests:
+          - not_null
+      - name: user_pseudo_id
+        description: Pseudonymous visitor identifier.
+        tests:
+          - not_null
+      - name: session_key
+        description: Surrogate session key (user_pseudo_id + ga_session_id).
+        tests:
+          - not_null
+      - name: channel_group
+        description: Standard GA4 default channel grouping derived from first-touch source/medium.
+        tests:
+          - not_null
+
+  - name: stg_ga4_items
+    description: >
+      Staged item-level GA4 events expanded via native UNNEST(items).
+      Grain: one row per (event, item) pair where items array is non-empty.
+    columns:
+      - name: event_date
+        description: Event date (DATE).
+        tests:
+          - not_null
+      - name: event_name
+        description: GA4 event name associated with item interaction.
+        tests:
+          - not_null
+      - name: user_pseudo_id
+        description: Pseudonymous visitor identifier.
+        tests:
+          - not_null
+
+  - name: stg_cookie_cats
+    description: >
+      Staged Cookie Cats mobile game A/B test dataset (90,189 players).
+      Strictly independent from GA4 e-commerce models.
+    columns:
+      - name: user_id
+        description: Unique Cookie Cats player identifier.
+        tests:
+          - unique
+          - not_null
+      - name: experiment_arm
+        description: Experiment arm (gate_30 control vs gate_40 treatment).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['gate_30', 'gate_40']
+      - name: arm_label
+        description: Human-readable arm label (control or treatment).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['control', 'treatment']
+      - name: sum_gamerounds
+        description: Total game rounds played in first 14 days.
+        tests:
+          - not_null

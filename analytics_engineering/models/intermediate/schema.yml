@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: int_ga4_sessions
+    description: Intermediate session rollup at session_key grain.
+    columns:
+      - name: session_key
+        description: Unique session identifier (user_pseudo_id + ga_session_id).
+        tests:
+          - unique
+          - not_null
+      - name: user_pseudo_id
+        description: Pseudonymous visitor identifier.
+        tests:
+          - not_null
+      - name: session_date
+        description: Start date of the session.
+        tests:
+          - not_null
+
+  - name: int_ga4_user_summary
+    description: Intermediate user-level activity and lifetime summary.
+    columns:
+      - name: user_pseudo_id
+        description: Unique pseudonymous visitor identifier.
+        tests:
+          - unique
+          - not_null
+      - name: first_observed_date
+        description: First date observed in the 2020-11-01 to 2021-01-31 window.
+        tests:
+          - not_null
+
+  - name: int_ga4_funnel_events
+    description: Chronologically ordered funnel progression flags at session and user grain.
+    columns:
+      - name: grain
+        description: Funnel aggregation grain (session or user).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['session', 'user']
+      - name: entity_id
+        description: Session key or user_pseudo_id depending on grain.
+        tests:
+          - not_null

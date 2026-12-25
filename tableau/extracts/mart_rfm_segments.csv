@@ -1,0 +1,8 @@
+rfm_segment,is_purchaser_segment,user_count,user_share,total_revenue_usd,revenue_share,avg_recency_days,avg_frequency,avg_monetary_usd,avg_sessions,avg_r_score,avg_f_score,avg_m_score
+Champions / High-Value,true,676,0.002502,114379.0,0.31582,23.7,1.938,169.2,5.22,3.47,2.69,3.62
+At-Risk,true,1105,0.00409,97165.0,0.268289,53.6,1.271,87.93,3.43,2.0,2.22,2.55
+Hibernating / Lost,true,1105,0.00409,94045.0,0.259674,73.1,1.308,85.11,2.73,1.0,2.26,2.59
+Loyal Customers,true,458,0.001695,33227.0,0.091745,23.8,1.0,72.55,3.62,3.5,2.0,3.0
+Occasional Purchasers,true,519,0.001921,13994.0,0.03864,36.9,1.0,26.96,3.46,3.0,2.0,1.54
+Recent Purchasers,true,556,0.002058,9355.0,0.025831,7.8,1.0,16.83,3.55,4.0,2.0,1.32
+Non-Purchaser,false,265735,0.983643,0.0,0.0,43.8,0.0,0.0,1.3,,,

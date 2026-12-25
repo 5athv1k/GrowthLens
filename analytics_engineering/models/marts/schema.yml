@@ -1,0 +1,194 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendar date dimension covering 2020-11-01 to 2021-01-31 (92 days).
+    columns:
+      - name: date_day
+        description: Calendar date primary key.
+        tests:
+          - unique
+          - not_null
+      - name: date_key
+        description: Integer YYYYMMDD surrogate key.
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_users
+    description: Pseudonymous visitor dimension (270,154 rows).
+    columns:
+      - name: user_pseudo_id
+        description: Unique pseudonymous visitor identifier.
+        tests:
+          - unique
+          - not_null
+      - name: channel_key
+        description: Foreign key to dim_channels.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_channels')
+                field: channel_key
+
+  - name: dim_products
+    description: Product dimension aggregated from GA4 item-level events.
+    columns:
+      - name: item_id
+        description: Unique item identifier.
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_channels
+    description: Acquisition channel dimension (source x medium).
+    columns:
+      - name: channel_key
+        description: Surrogate MD5 key of source and medium.
+        tests:
+          - unique
+          - not_null
+      - name: channel_group
+        description: Standardized default channel grouping.
+        tests:
+          - not_null
+
+  - name: fct_events
+    description: Event-level fact table (4,295,584 rows).
+    columns:
+      - name: event_sk
+        description: Unique event surrogate key.
+        tests:
+          - unique
+          - not_null
+      - name: date_key
+        description: Foreign key to dim_date.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: user_pseudo_id
+        description: Foreign key to dim_users.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_users')
+                field: user_pseudo_id
+
+  - name: fct_sessions
+    description: Session-level fact table.
+    columns:
+      - name: session_key
+        description: Unique session key.
+        tests:
+          - unique
+          - not_null
+      - name: date_key
+        description: Foreign key to dim_date.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: user_pseudo_id
+        description: Foreign key to dim_users.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_users')
+                field: user_pseudo_id
+
+  - name: fct_transactions
+    description: Deduplicated purchase transaction fact table.
+    columns:
+      - name: transaction_key
+        description: Unique transaction identifier (falls back to synthetic key if missing).
+        tests:
+          - unique
+          - not_null
+      - name: date_key
+        description: Foreign key to dim_date.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+  - name: mart_executive_kpis
+    description: Daily executive KPI mart (92 rows, 2020-11-01 to 2021-01-31).
+    columns:
+      - name: date_day
+        description: Calendar date.
+        tests:
+          - unique
+          - not_null
+
+  - name: mart_funnel
+    description: Sequential conversion funnel mart by grain, segment, and step.
+    columns:
+      - name: grain
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['session', 'user']
+      - name: step_name
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['visit', 'view_item', 'add_to_cart', 'begin_checkout', 'purchase']
+
+  - name: mart_retention_cohorts
+    description: Weekly and monthly first-observed-activity cohort retention mart.
+    columns:
+      - name: cohort_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['weekly', 'monthly']
+      - name: cohort_size
+        tests:
+          - not_null
+
+  - name: mart_rfm_segments
+    description: RFM customer segmentation summary across all users.
+    columns:
+      - name: rfm_segment
+        tests:
+          - unique
+          - not_null
+
+  - name: mart_acquisition
+    description: Channel x device acquisition performance mart.
+    columns:
+      - name: channel_group
+        tests:
+          - not_null
+      - name: device_category
+        tests:
+          - not_null
+
+  - name: mart_experiment_summary
+    description: Cookie Cats A/B test summary mart (strictly independent from GA4).
+    columns:
+      - name: cohort_scope
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['all_players', 'excl_extreme_outlier', 'excl_zero_rounds']
+      - name: experiment_arm
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['gate_30', 'gate_40']

@@ -1,0 +1,35 @@
+name: 'growthlens'
+version: '1.0.0'
+config-version: 2
+
+profile: 'growthlens'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+  - "logs"
+
+vars:
+  ga4_start_date: '2020-11-01'
+  ga4_end_date: '2021-01-31'
+  cookie_cats_outlier_threshold: 10000
+
+models:
+  growthlens:
+    staging:
+      +materialized: view
+      +tags: ['staging']
+    intermediate:
+      +materialized: table
+      +tags: ['intermediate']
+    marts:
+      +materialized: table
+      +tags: ['marts']

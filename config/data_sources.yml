@@ -1,0 +1,61 @@
+# GrowthLens Data Sources Configuration
+
+version: 1.0
+project: GrowthLens
+phase: Phase 3
+
+ga4_bigquery:
+  project_id: bigquery-public-data
+  dataset_id: ga4_obfuscated_sample_ecommerce
+  table_pattern: events_*
+  date_range_start: '20201101'
+  date_range_end: '20210131'
+  location: US
+  billing_tier: sandbox
+  read_only: true
+  dry_run_before_execute: true
+  max_bytes_billed: 1000000000  # 1 GB safety limit per query
+  auth_method: application_default_credentials
+  gcloud_commands:
+    - gcloud auth login
+    - gcloud auth application-default login
+
+experiment_cookie_cats:
+  name: Cookie Cats A/B Test
+  source_url: https://raw.githubusercontent.com/ryanschaub/Mobile-Games-A-B-Testing-with-Cookie-Cats/master/cookie_cats.csv
+  original_source: https://www.kaggle.com/datasets/mursideyarkin/mobile-games-ab-testing-cookie-cats
+  developer: Tactile Entertainment
+  local_path: data/raw/experiments/cookie_cats.csv
+  size_bytes: 2707297
+  sha256: 5ab54d761fbddcd50de7b88e4eaf7837cba4569474f50c043a4d17ee342c46bd
+  row_count: 90189
+  columns:
+    - userid
+    - version
+    - sum_gamerounds
+    - retention_1
+    - retention_7
+  experiment_design:
+    control_group: gate_30
+    treatment_group: gate_40
+    randomization_unit: userid (player)
+    intervention: first game gate moved from level 30 to level 40
+    outcome_metrics:
+      - retention_1 (day-1 retention)
+      - retention_7 (day-7 retention)
+      - sum_gamerounds (game rounds in first 14 days)
+
+local_storage:
+  raw_ga4: data/raw/ga4/
+  raw_experiments: data/raw/experiments/
+  metadata: data/metadata/
+  processed: data/processed/
+  parquet: data/parquet/
+  database: database/growthlens.duckdb
+
+governance:
+  no_synthetic_data: true
+  no_fabricated_records: true
+  ga4_and_experiment_independent: true
+  no_paid_billing: true
+  credentials_not_committed: true

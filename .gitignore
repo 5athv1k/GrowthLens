@@ -1,0 +1,54 @@
+# Virtual environments and bytecode
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# IDE and OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# dbt artifacts and logs
+analytics_engineering/target/
+analytics_engineering/dbt_packages/
+analytics_engineering/logs/
+target/
+dbt_packages/
+logs/
+
+# Local analytical database & temp storage (DuckDB)
+database/*.duckdb
+database/*.duckdb.wal
+.tmp/
+
+# Credentials and secrets (never commit)
+.env
+.env.local
+.env.*.local
+credentials.json
+service_account.json
+gcp-credentials.json
+*.key
+*.pem
+*.secret
+*.p12
+*.pfx
+
+# Raw & large datasets (re-acquire via scripts/acquire_ga4.py & scripts/acquire_experiment.py)
+data/raw/*
+data/parquet/*
+!data/parquet/.gitkeep
+
+# Large generated analytical exports (keep small aggregated CSV/Parquet marts tracked)
+data/processed/cleaned_events.csv
+data/processed/customer_summary.csv
+data/marts/dim_users.parquet
+data/marts/fct_sessions.parquet
+
+# Jupyter checkpoints
+.ipynb_checkpoints/

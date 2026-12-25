@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GrowthLens — Analytics Portfolio</title>
+<style>
+  /* Google Store Design System Tokens */
+  :root {
+    --gs-bg: #F9F9F9;
+    --gs-surface: #FFFFFF;
+    --gs-surface-accent: #D3E3FD;
+    --gs-surface-subtle: #E1E3E4;
+
+    --gs-border: #DADCE0;
+    --gs-border-chip: #80868B;
+    --gs-border-strong: #5F6368;
+
+    --gs-text-primary: #191C1D;
+    --gs-text-heading: #3C4043;
+    --gs-text-secondary: #444746;
+    --gs-text-muted: #444748;
+    --gs-text-accent: #0842A0;
+
+    --gs-blue-primary: #0B57D0;
+    --gs-blue-active: #1967D2;
+    --gs-blue-soft: #8AB4F8;
+    --gs-green-primary: #188038;
+    --gs-green-bright: #34A853;
+    --gs-neutral-handle: #9AA0A6;
+
+    --gs-font: 'Google Sans Flex', 'Google Sans Text', 'Google Symbols', 'Google Sans', sans-serif;
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --text-base: 16px;
+    --text-lg: 24px;
+    --text-xl: 48px;
+    --text-2xl: 60px;
+
+    --space-1: 2px;
+    --space-2: 3px;
+    --space-3: 4px;
+    --space-4: 6px;
+    --space-5: 8px;
+    --space-6: 11px;
+    --space-7: 12px;
+    --space-8: 16px;
+    --space-9: 20px;
+    --space-10: 24px;
+    --space-11: 40px;
+
+    --radius-sm: 20px;
+    --radius-md: 28px;
+    --radius-lg: 32px;
+    --radius-circle: 50%;
+    --radius-pill: 100px;
+
+    --motion-fast: 0.08s ease-out;
+    --motion-width: width 0.3s ease-in-out;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--gs-font);
+    font-size: var(--text-base);
+    font-weight: 400;
+    line-height: 24px;
+    background: var(--gs-bg);
+    color: var(--gs-text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: var(--text-xs);
+    background: var(--gs-surface-subtle);
+    color: var(--gs-text-primary);
+    padding: var(--space-1) var(--space-4);
+    border-radius: var(--radius-pill);
+  }
+
+  header {
+    background: var(--gs-surface);
+    border-bottom: 1px solid var(--gs-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: var(--space-7) var(--space-10);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-7);
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-circle);
+    background: var(--gs-blue-primary);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .brand-text h1 {
+    font-size: var(--text-base);
+    font-weight: 700;
+    line-height: 20px;
+    color: var(--gs-text-primary);
+  }
+
+  .brand-text span {
+    font-size: var(--text-xs);
+    font-weight: 400;
+    line-height: 18px;
+    color: var(--gs-text-muted);
+    display: block;
+  }
+
+  nav[role="tablist"] {
+    display: flex;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+  }
+
+  nav button[role="tab"] {
+    appearance: none;
+    background: var(--gs-surface);
+    color: var(--gs-text-secondary);
+    border: 1px solid var(--gs-border);
+    border-radius: var(--radius-pill);
+    padding: var(--space-5) var(--space-8);
+    font-family: var(--gs-font);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 20px;
+    cursor: pointer;
+    transition: background-color var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
+  }
+
+  nav button[role="tab"]:hover {
+    background: var(--gs-bg);
+    border-color: var(--gs-border-chip);
+    color: var(--gs-text-primary);
+  }
+
+  nav button[role="tab"]:focus-visible {
+    outline: 2px solid var(--gs-blue-primary);
+    outline-offset: 2px;
+  }
+
+  nav button[role="tab"]:active {
+    background: var(--gs-surface-accent);
+    color: var(--gs-text-accent);
+    border-color: var(--gs-blue-active);
+  }
+
+  nav button[role="tab"].active {
+    background: var(--gs-surface-accent);
+    color: var(--gs-text-accent);
+    border-color: var(--gs-blue-active);
+    font-weight: 700;
+  }
+
+  nav button[role="tab"]:disabled {
+    background: var(--gs-bg);
+    color: var(--gs-neutral-handle);
+    border-color: var(--gs-border);
+    cursor: not-allowed;
+  }
+
+  main {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: var(--space-10) var(--space-10) var(--space-11);
+  }
+
+  .tab { display: none; }
+  .tab.active { display: block; }
+
+  .page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin-bottom: var(--space-10);
+  }
+
+  .page-head h2 {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 27px;
+    color: var(--gs-text-primary);
+  }
+
+  .page-subtitle {
+    font-size: var(--text-sm);
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--gs-text-secondary);
+    margin-top: var(--space-3);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    background: var(--gs-surface);
+    color: var(--gs-text-heading);
+    border: 1px solid var(--gs-border-chip);
+    padding: var(--space-4) var(--space-7);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  .badge.accent {
+    background: var(--gs-surface-accent);
+    color: var(--gs-text-accent);
+    border-color: var(--gs-blue-active);
+  }
+
+  .badge.strong {
+    background: var(--gs-text-primary);
+    color: var(--gs-surface);
+    border-color: var(--gs-text-primary);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-circle);
+    background: var(--gs-green-primary);
+    display: inline-block;
+  }
+
+  .dot.blue { background: var(--gs-blue-primary); }
+  .dot.neutral { background: var(--gs-border-strong); }
+
+  .banner {
+    padding: var(--space-8) var(--space-10);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--gs-border-strong);
+    background: var(--gs-surface);
+    color: var(--gs-text-primary);
+    margin-bottom: var(--space-10);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-7);
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: var(--space-8);
+    margin-bottom: var(--space-10);
+  }
+
+  .kpi {
+    background: var(--gs-surface);
+    border: 1px solid var(--gs-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-9) var(--space-10);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .kpi.highlight {
+    background: var(--gs-surface-accent);
+    border-color: var(--gs-blue-active);
+  }
+
+  .kpi .label {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    line-height: 18px;
+    color: var(--gs-text-muted);
+  }
+
+  .kpi.highlight .label { color: var(--gs-text-accent); }
+
+  .kpi .val {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 27px;
+    color: var(--gs-text-primary);
+  }
+
+  .kpi.highlight .val { color: var(--gs-text-accent); }
+  .kpi.success .val { color: var(--gs-green-primary); }
+  .kpi.accent .val { color: var(--gs-blue-primary); }
+
+  .kpi .sub {
+    font-size: var(--text-xs);
+    font-weight: 400;
+    line-height: 18px;
+    color: var(--gs-text-secondary);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: var(--space-8);
+    margin-bottom: var(--space-8);
+  }
+
+  .grid-eq {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+    margin-bottom: var(--space-8);
+  }
+
+  @media (max-width: 960px) {
+    .grid-2, .grid-eq { grid-template-columns: 1fr; }
+    .header-inner { padding: var(--space-7) var(--space-8); }
+    main { padding: var(--space-8) var(--space-8) var(--space-11); }
+  }
+
+  .card {
+    background: var(--gs-surface);
+    border: 1px solid var(--gs-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-10);
+  }
+
+  .card h3 {
+    font-size: var(--text-base);
+    font-weight: 700;
+    line-height: 24px;
+    color: var(--gs-text-primary);
+    margin-bottom: var(--space-3);
+  }
+
+  .card .hint {
+    font-size: var(--text-xs);
+    font-weight: 400;
+    line-height: 18px;
+    color: var(--gs-text-muted);
+    margin-bottom: var(--space-8);
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--gs-border);
+    margin: var(--space-9) 0;
+  }
+
+  .table-wrap { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  th, td {
+    padding: var(--space-6) var(--space-7);
+    border-bottom: 1px solid var(--gs-border);
+    text-align: right;
+    color: var(--gs-text-primary);
+  }
+
+  th:first-child, td:first-child { text-align: left; }
+
+  th {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    line-height: 18px;
+    color: var(--gs-text-muted);
+    background: var(--gs-bg);
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--gs-bg); }
+
+  .bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-7);
+    margin-bottom: var(--space-7);
+  }
+
+  .bar-label {
+    width: 160px;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--gs-text-heading);
+    flex-shrink: 0;
+  }
+
+  .bar-track {
+    flex: 1;
+    background: var(--gs-surface-subtle);
+    height: 16px;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    transition: var(--motion-width);
+  }
+
+  .bar-val {
+    width: 140px;
+    text-align: right;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    line-height: 18px;
+    color: var(--gs-text-primary);
+    flex-shrink: 0;
+  }
+
+  .controls {
+    display: flex;
+    gap: var(--space-7);
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: var(--text-sm);
+    color: var(--gs-text-secondary);
+  }
+
+  select {
+    font-family: var(--gs-font);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--gs-text-primary);
+    background: var(--gs-surface);
+    border: 1px solid var(--gs-border-chip);
+    border-radius: var(--radius-pill);
+    padding: var(--space-4) var(--space-8);
+    cursor: pointer;
+    transition: border-color var(--motion-fast), background-color var(--motion-fast);
+  }
+
+  select:hover {
+    border-color: var(--gs-text-primary);
+    background: var(--gs-bg);
+  }
+
+  select:focus-visible {
+    outline: 2px solid var(--gs-blue-primary);
+    outline-offset: 2px;
+  }
+
+  input[type="range"] {
+    accent-color: var(--gs-blue-primary);
+    cursor: pointer;
+  }
+
+  input[type="range"]:focus-visible {
+    outline: 2px solid var(--gs-blue-primary);
+    outline-offset: 4px;
+    border-radius: var(--radius-pill);
+  }
+
+  .toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-5);
+    background: var(--gs-surface);
+    border: 1px solid var(--gs-border-chip);
+    border-radius: var(--radius-pill);
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--gs-text-heading);
+    cursor: pointer;
+  }
+
+  .toggle-label:hover {
+    background: var(--gs-bg);
+    border-color: var(--gs-text-primary);
+  }
+
+  .toggle-label input[type="checkbox"] {
+    accent-color: var(--gs-blue-active);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  .scenario-panel {
+    background: var(--gs-bg);
+    border: 1px solid var(--gs-border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-8) var(--space-9);
+    margin-top: var(--space-7);
+    margin-bottom: var(--space-9);
+  }
+
+  .takeaway-list {
+    padding-left: var(--space-9);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    color: var(--gs-text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+  }
+
+  .takeaway-list strong { color: var(--gs-text-primary); }
+
+  .legend {
+    display: flex;
+    gap: var(--space-8);
+    flex-wrap: wrap;
+    margin-top: var(--space-5);
+    font-size: var(--text-xs);
+    color: var(--gs-text-muted);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .footnote {
+    font-size: var(--text-xs);
+    line-height: 18px;
+    color: var(--gs-text-muted);
+    margin-top: var(--space-8);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="2" y="9" width="3" height="5" rx="1.5" fill="#FFFFFF"/>
+          <rect x="6.5" y="5" width="3" height="9" rx="1.5" fill="#8AB4F8"/>
+          <rect x="11" y="2" width="3" height="12" rx="1.5" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>GrowthLens</h1>
+        <span>Product Growth &amp; Experimentation Analytics</span>
+      </div>
+    </div>
+    <nav role="tablist" aria-label="Analytics dashboards">
+      <button role="tab" aria-selected="true" aria-controls="tab-exec" class="active" onclick="showTab('exec', this)">Executive</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-funnel" onclick="showTab('funnel', this)">Funnel</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-retention" onclick="showTab('retention', this)">Retention &amp; RFM</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-acq" onclick="showTab('acq', this)">Acquisition</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-exp" onclick="showTab('exp', this)">Experiments</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- DASHBOARD 1: EXECUTIVE -->
+  <section id="tab-exec" class="tab active" role="tabpanel">
+    <div class="page-head">
+      <div>
+        <h2>Executive Growth Overview</h2>
+        <p class="page-subtitle">92 days of verified GA4 e-commerce activity across 270,154 observed users.</p>
+      </div>
+      <span class="badge accent"><span class="dot blue"></span>2020-11-01 to 2021-01-31</span>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi highlight"><div class="label">Observed purchase revenue</div><div class="val">$362,165</div><div class="sub">Peak: Nov 30 Cyber Monday ($11,944)</div></div>
+      <div class="kpi"><div class="label">Unique users (pseudo ID)</div><div class="val">270,154</div><div class="sub">4,295,584 verified events</div></div>
+      <div class="kpi"><div class="label">Total sessions</div><div class="val">360,129</div><div class="sub">82.47% single-session users</div></div>
+      <div class="kpi success"><div class="label">User purchase CVR (any)</div><div class="val">1.64%</div><div class="sub">1.06% strict sequential</div></div>
+      <div class="kpi"><div class="label">Avg rev / purchase event</div><div class="val">$63.63</div><div class="sub">5,692 events · 4,452 distinct tx_id</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Daily observed revenue &amp; 7-day moving average</h3>
+        <div class="hint">Verified daily series from <code>mart_executive_kpis.csv</code> (92 days).</div>
+        <div id="daily-svg"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot blue"></span>Daily revenue</span>
+          <span class="legend-item"><span class="dot neutral"></span>7-day moving average</span>
+          <span class="legend-item"><span class="dot"></span>Peak day</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Monthly revenue seasonality</h3>
+        <div class="hint">Holiday peak in Dec ($160.5k) followed by −64.3% dip in Jan ($57.4k).</div>
+        <div id="monthly-bars"></div>
+        <hr class="divider">
+        <h3>Key takeaways</h3>
+        <ul class="takeaway-list">
+          <li>Returning sessions convert <strong>4.55× higher</strong> (3.10% vs 0.68%) and drive <strong>66.4% of revenue</strong>.</li>
+          <li><strong>No device CVR gap:</strong> Mobile 1.68% vs Desktop 1.60% (χ² = 2.32, p = 0.313).</li>
+          <li><strong>248 Champions (0.09% users)</strong> generate <strong>$59,987 (16.56% revenue)</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footnote">Source: Verified GA4 obfuscated sample marts. Observational data only — no ad cost data (CAC, ROAS, and ROI are not computed). Strictly independent from Cookie Cats (Experiments tab).</p>
+  </section>
+
+  <!-- DASHBOARD 2: FUNNEL -->
+  <section id="tab-funnel" class="tab" role="tabpanel">
+    <div class="page-head">
+      <div>
+        <h2>Conversion Funnel Intelligence</h2>
+        <p class="page-subtitle">Sequential journey drop-offs, device parity, and checkout uplift sizing.</p>
+      </div>
+      <div class="controls">
+        <label for="funnel-grain">Grain</label>
+        <select id="funnel-grain" onchange="renderFunnel()">
+          <option value="user">User-level (sequential)</option>
+          <option value="session">Session-level (sequential)</option>
+        </select>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="label">Cart abandonment (user seq)</div><div class="val">77.22%</div><div class="sub">Session seq: 81.31%</div></div>
+      <div class="kpi"><div class="label">Checkout abandonment (user seq)</div><div class="val">43.27%</div><div class="sub">Session seq: 47.67%</div></div>
+      <div class="kpi highlight"><div class="label">End-to-end CVR (seq / any)</div><div class="val">1.06% / 1.64%</div><div class="sub">User-level conversion</div></div>
+      <div class="kpi success"><div class="label">Median time to purchase</div><div class="val">0.65 hrs</div><div class="sub">Same-session: 12.79 min</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Strict sequential conversion funnel</h3>
+        <div class="hint">Chronological order required: <code>view_item → add_to_cart → begin_checkout → purchase</code>.</div>
+        <div id="funnel-bars"></div>
+      </div>
+      <div class="card">
+        <h3>Checkout uplift scenario simulator</h3>
+        <div class="hint">Linear 92-day sizing from verified baseline: <strong>5,034</strong> checkout starters × <strong>$63.63</strong> AOV.</div>
+        <div class="controls">
+          <label for="uplift-slider">Checkout CVR lift: <strong id="uplift-label">+5.0 pp</strong></label>
+          <input type="range" id="uplift-slider" min="0" max="15" step="0.5" value="5" oninput="renderScenario()" style="width:180px;">
+        </div>
+        <div id="scenario-out" class="scenario-panel"></div>
+        <h3>Device category comparison (user-level)</h3>
+        <div class="hint">Chi-square test: χ² = 2.32, dof = 2, <strong>p = 0.313 (not significant)</strong>.</div>
+        <div class="table-wrap" id="device-table"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD 3: RETENTION & RFM -->
+  <section id="tab-retention" class="tab" role="tabpanel">
+    <div class="page-head">
+      <div>
+        <h2>Customer Retention &amp; RFM Segmentation</h2>
+        <p class="page-subtitle">Cohort retention dynamics, repeat purchase behavior, and value concentration.</p>
+      </div>
+      <span class="badge">Snapshot: 2021-02-01 · 270,154 users</span>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="label">Single-session users</div><div class="val">82.47%</div><div class="sub">222,790 users</div></div>
+      <div class="kpi accent"><div class="label">Avg weekly W1 / W4 retention</div><div class="val">4.80% / 1.23%</div><div class="sub">Complete cohorts only</div></div>
+      <div class="kpi"><div class="label">Repeat purchaser rate</div><div class="val">17.54%</div><div class="sub">775 ≥2 events (502 ≥2 tx_id)</div></div>
+      <div class="kpi highlight"><div class="label">Purchaser Gini coefficient</div><div class="val">0.5349</div><div class="sub">Top 10% = 39.45% revenue</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>RFM segments — revenue contribution vs. user count</h3>
+        <div class="hint">Rule-based segmentation separating 4,419 purchasers (1.64%) from 265,735 non-purchasers (98.36%).</div>
+        <div class="table-wrap" id="rfm-table"></div>
+      </div>
+      <div class="card">
+        <h3>Monthly cohort retention matrix</h3>
+        <div class="hint">First-observed-activity cohorts. Right-censored periods flagged explicitly.</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Cohort month</th><th>Size</th><th>M0</th><th>M1</th><th>M2</th></tr></thead>
+            <tbody>
+              <tr><td><strong>2020-11</strong></td><td>79,421</td><td>100.00%</td><td style="background:#D3E3FD;color:#0842A0;font-weight:700;">5.86%</td><td style="background:#F9F9F9;font-weight:500;">1.52%</td></tr>
+              <tr><td><strong>2020-12</strong></td><td>99,664</td><td>100.00%</td><td style="background:#F9F9F9;font-weight:700;">2.53%</td><td style="background:#E1E3E4;color:#444748;">Censored</td></tr>
+              <tr><td><strong>2021-01</strong></td><td>91,069</td><td>100.00%</td><td style="background:#E1E3E4;color:#444748;">Censored</td><td style="background:#E1E3E4;color:#444748;">Censored</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <hr class="divider">
+        <h3>Purchaser revenue concentration (Pareto)</h3>
+        <div class="bar-wrap"><div class="bar-label">Top 1% purchasers</div><div class="bar-track"><div class="bar-fill" style="width:9.97%;background:var(--gs-blue-primary);"></div></div><div class="bar-val">9.97% rev</div></div>
+        <div class="bar-wrap"><div class="bar-label">Top 5% purchasers</div><div class="bar-track"><div class="bar-fill" style="width:26.90%;background:var(--gs-blue-active);"></div></div><div class="bar-val">26.90% rev</div></div>
+        <div class="bar-wrap"><div class="bar-label">Top 10% purchasers</div><div class="bar-track"><div class="bar-fill" style="width:39.45%;background:var(--gs-green-primary);"></div></div><div class="bar-val">39.45% rev</div></div>
+        <div class="bar-wrap"><div class="bar-label">Top 20% purchasers</div><div class="bar-track"><div class="bar-fill" style="width:56.53%;background:var(--gs-green-bright);"></div></div><div class="bar-val">56.53% rev</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD 4: ACQUISITION -->
+  <section id="tab-acq" class="tab" role="tabpanel">
+    <div class="page-head">
+      <div>
+        <h2>Acquisition &amp; Growth Intelligence</h2>
+        <p class="page-subtitle">First-touch channel performance, conversion efficiency, and returning traffic value.</p>
+      </div>
+      <div class="controls">
+        <label class="toggle-label"><input type="checkbox" id="excl-unattr" checked onchange="renderChannels()"> Exclude <code>Unattributed / Deleted</code></label>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi highlight"><div class="label">Top revenue channel</div><div class="val">Organic</div><div class="sub">$123,773 (101,742 users)</div></div>
+      <div class="kpi success"><div class="label">Top clean channel CVR</div><div class="val">Referral (1.86%)</div><div class="sub">W1 retention: 5.36%</div></div>
+      <div class="kpi"><div class="label">Returning vs new sessions</div><div class="val">4.55× CVR</div><div class="sub">3.10% vs 0.68% (p &lt; 0.001)</div></div>
+      <div class="kpi"><div class="label">CAC / ROAS / ROI</div><div class="val">N/A</div><div class="sub">No ad spend in GA4 export</div></div>
+    </div>
+    <div class="grid-eq">
+      <div class="card">
+        <h3>Channel revenue comparison</h3>
+        <div class="hint">First-touch channel grouping (χ² = 592.08, p = 1.04e-125).</div>
+        <div id="channel-bars"></div>
+      </div>
+      <div class="card">
+        <h3>Channel efficiency scorecard</h3>
+        <div class="hint">Users, any-order CVR, sequential Chk→Pur, and revenue per user.</div>
+        <div class="table-wrap" id="channel-table"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD 5: EXPERIMENTATION -->
+  <section id="tab-exp" class="tab" role="tabpanel">
+    <div class="page-head">
+      <div>
+        <h2>Experimentation Intelligence — Cookie Cats A/B Test</h2>
+        <p class="page-subtitle">Independent mobile gaming dataset · n = 90,189 players (never joined with GA4).</p>
+      </div>
+      <span class="badge strong">DO NOT SHIP gate_40</span>
+    </div>
+    <div class="banner">
+      <span><strong>Decision:</strong> Keep progression gate at level 30 (<code>gate_30</code>) — do not ship <code>gate_40</code>.</span>
+      <span class="badge accent">SRM Warning: χ² = 6.9024, p = 0.0086 (+789 in gate_40)</span>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi highlight"><div class="label">Primary: retention_7 lift</div><div class="val">−0.82 pp</div><div class="sub">19.02% → 18.20% (−4.31% rel)</div></div>
+      <div class="kpi"><div class="label">p-value (Holm-Bonferroni)</div><div class="val">0.0016 (0.0047)</div><div class="sub">95% CI: [−1.33, −0.31] pp</div></div>
+      <div class="kpi success"><div class="label">Achieved power / MDE</div><div class="val">88.6% / 0.74 pp</div><div class="sub">α = 0.05, two-sided</div></div>
+      <div class="kpi"><div class="label">Impact per 100k installs</div><div class="val">−820 players</div><div class="sub">Bootstrap P(40 &gt; 30) = 0.08%</div></div>
+    </div>
+    <div class="grid-eq">
+      <div class="card">
+        <h3>Sensitivity analysis — <code>retention_7</code> lift (95% Wald CI)</h3>
+        <div class="hint">Negative effect holds across all 4 cohorts (all p ≤ 0.0026). Dashed line = 0.00 pp null.</div>
+        <div id="forest-svg"></div>
+      </div>
+      <div class="card">
+        <h3>Sample ratio mismatch (SRM) &amp; outlier impact</h3>
+        <div class="hint">Intended 50/50 split = 45,094.5 users/arm (±294 expected 95% band).</div>
+        <div class="bar-wrap"><div class="bar-label">gate_30 (Control)</div><div class="bar-track"><div class="bar-fill" style="width:49.56%;background:var(--gs-blue-active);"></div></div><div class="bar-val">44,700 (49.56%)</div></div>
+        <div class="bar-wrap"><div class="bar-label">gate_40 (Treatment)</div><div class="bar-track"><div class="bar-fill" style="width:50.44%;background:var(--gs-neutral-handle);"></div></div><div class="bar-val">45,489 (50.44%)</div></div>
+        <hr class="divider">
+        <h3>Outlier audit: <code>userid = 6390605</code> (49,854 rounds)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Metric / cohort</th><th>gate_30</th><th>gate_40</th><th>Diff</th><th>p-value</th></tr></thead>
+            <tbody>
+              <tr><td>Mean rounds (ITT full)</td><td>52.46</td><td>51.30</td><td>−1.16</td><td>0.3759</td></tr>
+              <tr><td>Mean rounds (excl. outlier)</td><td>51.34</td><td>51.30</td><td>−0.04</td><td>0.9495</td></tr>
+              <tr><td>Median rounds (MW U)</td><td>17</td><td>16</td><td>−1.0</td><td>0.0502</td></tr>
+              <tr><td>retention_1 (ITT full)</td><td>44.82%</td><td>44.23%</td><td>−0.59 pp</td><td>0.0744</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="footnote">Source: Real-world Cookie Cats dataset (SHA-256 5ab54d761fbddcd50de7b88e4eaf7837cba4569474f50c043a4d17ee342c46bd). Mobile gaming domain — never joined with GA4 e-commerce data.</p>
+  </section>
+</main>
+
+<script>
+const DATA = {"monthly": [{"year_month": "2020-11", "revenue": 144290.0, "orders": 2055, "sessions": 108401, "users": 93686}, {"year_month": "2020-12", "revenue": 160525.0, "orders": 2433, "sessions": 133351, "users": 118404}, {"year_month": "2021-01", "revenue": 57350.0, "orders": 1204, "sessions": 118377, "users": 106404}], "daily": [{"date_day": "2020-11-01", "revenue_usd": 773.0, "revenue_7d_ma": 773.0, "orders": 14, "sessions": 2625, "active_users": 2365}, {"date_day": "2020-11-02", "revenue_usd": 4789.0, "revenue_7d_ma": 2781.0, "orders": 49, "sessions": 3726, "active_users": 3259}, {"date_day": "2020-11-03", "revenue_usd": 3497.0, "revenue_7d_ma": 3019.67, "orders": 51, "sessions": 5347, "active_users": 4641}, {"date_day": "2020-11-04", "revenue_usd": 2013.0, "revenue_7d_ma": 2768.0, "orders": 44, "sessions": 4325, "active_users": 3720}, {"date_day": "2020-11-05", "revenue_usd": 1792.0, "revenue_7d_ma": 2572.8, "orders": 26, "sessions": 3840, "active_users": 3268}, {"date_day": "2020-11-06", "revenue_usd": 3438.0, "revenue_7d_ma": 2717.0, "orders": 58, "sessions": 3319, "active_users": 2806}, {"date_day": "2020-11-07", "revenue_usd": 2531.0, "revenue_7d_ma": 2690.43, "orders": 31, "sessions": 2271, "active_users": 2001}, {"date_day": "2020-11-08", "revenue_usd": 3760.0, "revenue_7d_ma": 3117.14, "orders": 32, "sessions": 2163, "active_users": 1913}, {"date_day": "2020-11-09", "revenue_usd": 2181.0, "revenue_7d_ma": 2744.57, "orders": 53, "sessions": 3271, "active_users": 2796}, {"date_day": "2020-11-10", "revenue_usd": 4014.0, "revenue_7d_ma": 2818.43, "orders": 63, "sessions": 3824, "active_users": 3252}, {"date_day": "2020-11-11", "revenue_usd": 4428.0, "revenue_7d_ma": 3163.43, "orders": 64, "sessions": 3809, "active_users": 3288}, {"date_day": "2020-11-12", "revenue_usd": 3349.0, "revenue_7d_ma": 3385.86, "orders": 54, "sessions": 3693, "active_users": 3174}, {"date_day": "2020-11-13", "revenue_usd": 5831.0, "revenue_7d_ma": 3727.71, "orders": 79, "sessions": 3338, "active_users": 2856}, {"date_day": "2020-11-14", "revenue_usd": 2338.0, "revenue_7d_ma": 3700.14, "orders": 30, "sessions": 2360, "active_users": 2071}, {"date_day": "2020-11-15", "revenue_usd": 1553.0, "revenue_7d_ma": 3384.86, "orders": 23, "sessions": 2213, "active_users": 1957}, {"date_day": "2020-11-16", "revenue_usd": 4976.0, "revenue_7d_ma": 3784.14, "orders": 67, "sessions": 3532, "active_users": 3077}, {"date_day": "2020-11-17", "revenue_usd": 6227.0, "revenue_7d_ma": 4100.29, "orders": 98, "sessions": 4063, "active_users": 3438}, {"date_day": "2020-11-18", "revenue_usd": 4575.0, "revenue_7d_ma": 4121.29, "orders": 68, "sessions": 4126, "active_users": 3500}, {"date_day": "2020-11-19", "revenue_usd": 6668.0, "revenue_7d_ma": 4595.43, "orders": 90, "sessions": 4189, "active_users": 3559}, {"date_day": "2020-11-20", "revenue_usd": 8174.0, "revenue_7d_ma": 4930.14, "orders": 114, "sessions": 4127, "active_users": 3467}, {"date_day": "2020-11-21", "revenue_usd": 4038.0, "revenue_7d_ma": 5173.0, "orders": 66, "sessions": 3190, "active_users": 2748}, {"date_day": "2020-11-22", "revenue_usd": 3428.0, "revenue_7d_ma": 5440.86, "orders": 60, "sessions": 2687, "active_users": 2357}, {"date_day": "2020-11-23", "revenue_usd": 8864.0, "revenue_7d_ma": 5996.29, "orders": 145, "sessions": 3960, "active_users": 3415}, {"date_day": "2020-11-24", "revenue_usd": 10097.0, "revenue_7d_ma": 6549.14, "orders": 145, "sessions": 4422, "active_users": 3805}, {"date_day": "2020-11-25", "revenue_usd": 8094.0, "revenue_7d_ma": 7051.86, "orders": 108, "sessions": 4604, "active_users": 3979}, {"date_day": "2020-11-26", "revenue_usd": 4449.0, "revenue_7d_ma": 6734.86, "orders": 57, "sessions": 4177, "active_users": 3618}, {"date_day": "2020-11-27", "revenue_usd": 6439.0, "revenue_7d_ma": 6487.0, "orders": 96, "sessions": 3977, "active_users": 3507}, {"date_day": "2020-11-28", "revenue_usd": 6092.0, "revenue_7d_ma": 6780.43, "orders": 77, "sessions": 3387, "active_users": 3002}, {"date_day": "2020-11-29", "revenue_usd": 3938.0, "revenue_7d_ma": 6853.29, "orders": 53, "sessions": 3253, "active_users": 2881}, {"date_day": "2020-11-30", "revenue_usd": 11944.0, "revenue_7d_ma": 7293.29, "orders": 140, "sessions": 4583, "active_users": 3966}, {"date_day": "2020-12-01", "revenue_usd": 6228.0, "revenue_7d_ma": 6740.57, "orders": 106, "sessions": 4983, "active_users": 4293}, {"date_day": "2020-12-02", "revenue_usd": 5218.0, "revenue_7d_ma": 6329.71, "orders": 83, "sessions": 4801, "active_users": 4095}, {"date_day": "2020-12-03", "revenue_usd": 4324.0, "revenue_7d_ma": 6311.86, "orders": 90, "sessions": 5182, "active_users": 4452}, {"date_day": "2020-12-04", "revenue_usd": 6509.0, "revenue_7d_ma": 6321.86, "orders": 96, "sessions": 4714, "active_users": 4123}, {"date_day": "2020-12-05", "revenue_usd": 6321.0, "revenue_7d_ma": 6354.57, "orders": 86, "sessions": 3498, "active_users": 3072}, {"date_day": "2020-12-06", "revenue_usd": 2498.0, "revenue_7d_ma": 6148.86, "orders": 43, "sessions": 3327, "active_users": 2941}, {"date_day": "2020-12-07", "revenue_usd": 8800.0, "revenue_7d_ma": 5699.71, "orders": 114, "sessions": 5451, "active_users": 4702}, {"date_day": "2020-12-08", "revenue_usd": 8197.0, "revenue_7d_ma": 5981.0, "orders": 117, "sessions": 7562, "active_users": 6673}, {"date_day": "2020-12-09", "revenue_usd": 10997.0, "revenue_7d_ma": 6806.57, "orders": 152, "sessions": 6282, "active_users": 5525}, {"date_day": "2020-12-10", "revenue_usd": 10893.0, "revenue_7d_ma": 7745.0, "orders": 145, "sessions": 5993, "active_users": 5230}, {"date_day": "2020-12-11", "revenue_usd": 10129.0, "revenue_7d_ma": 8262.14, "orders": 156, "sessions": 5607, "active_users": 4943}, {"date_day": "2020-12-12", "revenue_usd": 6284.0, "revenue_7d_ma": 8256.86, "orders": 107, "sessions": 4135, "active_users": 3744}, {"date_day": "2020-12-13", "revenue_usd": 4421.0, "revenue_7d_ma": 8531.57, "orders": 74, "sessions": 3699, "active_users": 3394}, {"date_day": "2020-12-14", "revenue_usd": 8569.0, "revenue_7d_ma": 8498.57, "orders": 99, "sessions": 5098, "active_users": 4545}, {"date_day": "2020-12-15", "revenue_usd": 10280.0, "revenue_7d_ma": 8796.14, "orders": 140, "sessions": 5741, "active_users": 4983}, {"date_day": "2020-12-16", "revenue_usd": 10877.0, "revenue_7d_ma": 8779.0, "orders": 141, "sessions": 5528, "active_users": 4811}, {"date_day": "2020-12-17", "revenue_usd": 6933.0, "revenue_7d_ma": 8213.29, "orders": 129, "sessions": 5345, "active_users": 4705}, {"date_day": "2020-12-18", "revenue_usd": 6759.0, "revenue_7d_ma": 7731.86, "orders": 106, "sessions": 4824, "active_users": 4248}, {"date_day": "2020-12-19", "revenue_usd": 2459.0, "revenue_7d_ma": 7185.43, "orders": 51, "sessions": 3587, "active_users": 3229}, {"date_day": "2020-12-20", "revenue_usd": 1399.0, "revenue_7d_ma": 6753.71, "orders": 19, "sessions": 3288, "active_users": 2963}, {"date_day": "2020-12-21", "revenue_usd": 3552.0, "revenue_7d_ma": 6037.0, "orders": 55, "sessions": 4006, "active_users": 3618}, {"date_day": "2020-12-22", "revenue_usd": 3107.0, "revenue_7d_ma": 5012.29, "orders": 58, "sessions": 3838, "active_users": 3399}, {"date_day": "2020-12-23", "revenue_usd": 4418.0, "revenue_7d_ma": 4089.57, "orders": 67, "sessions": 3443, "active_users": 3119}, {"date_day": "2020-12-24", "revenue_usd": 1192.0, "revenue_7d_ma": 3269.43, "orders": 23, "sessions": 2798, "active_users": 2595}, {"date_day": "2020-12-25", "revenue_usd": 552.0, "revenue_7d_ma": 2382.71, "orders": 17, "sessions": 2645, "active_users": 2489}, {"date_day": "2020-12-26", "revenue_usd": 734.0, "revenue_7d_ma": 2136.29, "orders": 17, "sessions": 2676, "active_users": 2471}, {"date_day": "2020-12-27", "revenue_usd": 1161.0, "revenue_7d_ma": 2102.29, "orders": 20, "sessions": 2677, "active_users": 2491}, {"date_day": "2020-12-28", "revenue_usd": 2147.0, "revenue_7d_ma": 1901.57, "orders": 37, "sessions": 3356, "active_users": 3042}, {"date_day": "2020-12-29", "revenue_usd": 1368.0, "revenue_7d_ma": 1653.14, "orders": 23, "sessions": 3435, "active_users": 3121}, {"date_day": "2020-12-30", "revenue_usd": 1604.0, "revenue_7d_ma": 1251.14, "orders": 37, "sessions": 3213, "active_users": 2953}, {"date_day": "2020-12-31", "revenue_usd": 2595.0, "revenue_7d_ma": 1451.57, "orders": 25, "sessions": 2619, "active_users": 2435}, {"date_day": "2021-01-01", "revenue_usd": 975.0, "revenue_7d_ma": 1512.0, "orders": 14, "sessions": 2308, "active_users": 2157}, {"date_day": "2021-01-02", "revenue_usd": 1026.0, "revenue_7d_ma": 1553.71, "orders": 14, "sessions": 2728, "active_users": 2577}, {"date_day": "2021-01-03", "revenue_usd": 653.0, "revenue_7d_ma": 1481.14, "orders": 15, "sessions": 2785, "active_users": 2574}, {"date_day": "2021-01-04", "revenue_usd": 733.0, "revenue_7d_ma": 1279.14, "orders": 15, "sessions": 3367, "active_users": 3076}, {"date_day": "2021-01-05", "revenue_usd": 1167.0, "revenue_7d_ma": 1250.43, "orders": 30, "sessions": 4485, "active_users": 4094}, {"date_day": "2021-01-06", "revenue_usd": 1976.0, "revenue_7d_ma": 1303.57, "orders": 30, "sessions": 5995, "active_users": 5479}, {"date_day": "2021-01-07", "revenue_usd": 1480.0, "revenue_7d_ma": 1144.29, "orders": 27, "sessions": 4660, "active_users": 4167}, {"date_day": "2021-01-08", "revenue_usd": 1671.0, "revenue_7d_ma": 1243.71, "orders": 33, "sessions": 4262, "active_users": 3800}, {"date_day": "2021-01-09", "revenue_usd": 1363.0, "revenue_7d_ma": 1291.86, "orders": 20, "sessions": 3258, "active_users": 2953}, {"date_day": "2021-01-10", "revenue_usd": 1012.0, "revenue_7d_ma": 1343.14, "orders": 15, "sessions": 3002, "active_users": 2771}, {"date_day": "2021-01-11", "revenue_usd": 1458.0, "revenue_7d_ma": 1446.71, "orders": 27, "sessions": 3953, "active_users": 3602}, {"date_day": "2021-01-12", "revenue_usd": 2547.0, "revenue_7d_ma": 1643.86, "orders": 48, "sessions": 4721, "active_users": 4187}, {"date_day": "2021-01-13", "revenue_usd": 1858.0, "revenue_7d_ma": 1627.0, "orders": 36, "sessions": 4570, "active_users": 4126}, {"date_day": "2021-01-14", "revenue_usd": 3274.0, "revenue_7d_ma": 1883.29, "orders": 54, "sessions": 4363, "active_users": 3901}, {"date_day": "2021-01-15", "revenue_usd": 2071.0, "revenue_7d_ma": 1940.43, "orders": 47, "sessions": 3935, "active_users": 3549}, {"date_day": "2021-01-16", "revenue_usd": 1461.0, "revenue_7d_ma": 1954.43, "orders": 27, "sessions": 3177, "active_users": 2889}, {"date_day": "2021-01-17", "revenue_usd": 481.0, "revenue_7d_ma": 1878.57, "orders": 14, "sessions": 2988, "active_users": 2713}, {"date_day": "2021-01-18", "revenue_usd": 1223.0, "revenue_7d_ma": 1845.0, "orders": 19, "sessions": 3610, "active_users": 3221}, {"date_day": "2021-01-19", "revenue_usd": 3756.0, "revenue_7d_ma": 2017.71, "orders": 49, "sessions": 4187, "active_users": 3710}, {"date_day": "2021-01-20", "revenue_usd": 6809.0, "revenue_7d_ma": 2725.0, "orders": 97, "sessions": 4805, "active_users": 4216}, {"date_day": "2021-01-21", "revenue_usd": 4225.0, "revenue_7d_ma": 2860.86, "orders": 53, "sessions": 4687, "active_users": 4191}, {"date_day": "2021-01-22", "revenue_usd": 5621.0, "revenue_7d_ma": 3368.0, "orders": 101, "sessions": 4089, "active_users": 3597}, {"date_day": "2021-01-23", "revenue_usd": 2600.0, "revenue_7d_ma": 3530.71, "orders": 41, "sessions": 3132, "active_users": 2817}, {"date_day": "2021-01-24", "revenue_usd": 2732.0, "revenue_7d_ma": 3852.29, "orders": 40, "sessions": 2968, "active_users": 2692}, {"date_day": "2021-01-25", "revenue_usd": 3027.0, "revenue_7d_ma": 4110.0, "orders": 60, "sessions": 3906, "active_users": 3498}, {"date_day": "2021-01-26", "revenue_usd": 1217.0, "revenue_7d_ma": 3747.29, "orders": 51, "sessions": 4089, "active_users": 3579}, {"date_day": "2021-01-27", "revenue_usd": 457.0, "revenue_7d_ma": 2839.86, "orders": 55, "sessions": 4599, "active_users": 4015}, {"date_day": "2021-01-28", "revenue_usd": 128.0, "revenue_7d_ma": 2254.57, "orders": 68, "sessions": 4216, "active_users": 3728}, {"date_day": "2021-01-29", "revenue_usd": 190.0, "revenue_7d_ma": 1478.71, "orders": 56, "sessions": 3791, "active_users": 3381}, {"date_day": "2021-01-30", "revenue_usd": 159.0, "revenue_7d_ma": 1130.0, "orders": 29, "sessions": 2900, "active_users": 2605}, {"date_day": "2021-01-31", "revenue_usd": 0.0, "revenue_7d_ma": 739.71, "orders": 19, "sessions": 2841, "active_users": 2539}], "f_user": {"segment": "All", "visit": 270154, "view_item": 61252, "add_to_cart_seq": 12538, "begin_checkout_seq": 5034, "purchase_seq": 2856, "add_to_cart_any": 12545.0, "begin_checkout_any": 9715.0, "purchase_any": 4419.0, "purchase_events": 5692.0, "revenue_usd": 362165.0, "grain": "user", "dimension": "overall", "visit_to_view_rate": 0.2267299392198523, "view_to_cart_rate": 0.2046953568863057, "cart_to_checkout_rate": 0.4014994416972404, "checkout_to_purchase_rate": 0.567342073897497, "overall_seq_cvr": 0.0105717479659749, "overall_any_cvr": 0.0163573369263457, "cart_abandonment_rate": 0.7722124740788004, "checkout_abandonment_rate": 0.432657926102503, "revenue_per_entity": 1.3405872206223115, "aov_per_purchase_event": 63.62702037947997}, "f_sess": {"segment": "All", "visit": 360129, "view_item": 77020, "add_to_cart_seq": 15167, "begin_checkout_seq": 5416, "purchase_seq": 2834, "add_to_cart_any": 15188.0, "begin_checkout_any": 11106.0, "purchase_any": 4848.0, "purchase_events": 5692.0, "revenue_usd": 362165.0, "grain": "session", "dimension": "overall", "visit_to_view_rate": 0.2138678084797392, "view_to_cart_rate": 0.1969228771747598, "cart_to_checkout_rate": 0.3570910529438913, "checkout_to_purchase_rate": 0.5232644017725259, "overall_seq_cvr": 0.0078694023530457, "overall_any_cvr": 0.0134618428396491, "cart_abandonment_rate": 0.8131469638029933, "checkout_abandonment_rate": 0.4767355982274741, "revenue_per_entity": 1.0056535297074105, "aov_per_purchase_event": 63.62702037947997}, "f_dev": [{"segment": "desktop", "visit": 156905, "view_item": 35697, "add_to_cart_seq": 7261, "begin_checkout_seq": 2910, "purchase_seq": 1630, "overall_any_cvr": 0.01604792708964023, "overall_seq_cvr": 0.010388451610847328, "revenue_usd": 207444.0, "revenue_per_entity": 1.3220993594850388}, {"segment": "mobile", "visit": 107175, "view_item": 24160, "add_to_cart_seq": 5007, "begin_checkout_seq": 2018, "purchase_seq": 1162, "overall_any_cvr": 0.0168136225798927, "overall_seq_cvr": 0.010842080709120598, "revenue_usd": 147204.0, "revenue_per_entity": 1.3734919524142757}, {"segment": "tablet", "visit": 6074, "view_item": 1395, "add_to_cart_seq": 270, "begin_checkout_seq": 106, "purchase_seq": 64, "overall_any_cvr": 0.016298979255844583, "overall_seq_cvr": 0.010536713862364174, "revenue_usd": 7517.0, "revenue_per_entity": 1.2375699703654923}], "channels": [{"segment": "Organic Search", "visit": 101742, "view_item": 22689, "add_to_cart_seq": 4489, "begin_checkout_seq": 1780, "purchase_seq": 1012, "add_to_cart_any": 4490, "begin_checkout_any": 3490, "purchase_any": 1557, "purchase_events": 1989.0, "revenue_usd": 123773.0, "grain": "user", "dimension": "channel_group", "visit_to_view_rate": 0.2230052485699121, "view_to_cart_rate": 0.1978491780157785, "cart_to_checkout_rate": 0.3965248384940967, "checkout_to_purchase_rate": 0.5685393258426966, "overall_seq_cvr": 0.0099467279982701, "overall_any_cvr": 0.0153034145190776, "cart_abandonment_rate": 0.774560035642682, "checkout_abandonment_rate": 0.4314606741573034, "revenue_per_entity": 1.2165379096145152, "aov_per_purchase_event": 62.22875816993464, "users_check": 101742, "avg_sessions_per_user": 1.318, "avg_events_per_user": 15.52}, {"segment": "Direct", "visit": 64109, "view_item": 14491, "add_to_cart_seq": 3093, "begin_checkout_seq": 1227, "purchase_seq": 684, "add_to_cart_any": 3096, "begin_checkout_any": 2295, "purchase_any": 1011, "purchase_events": 1326.0, "revenue_usd": 83743.0, "grain": "user", "dimension": "channel_group", "visit_to_view_rate": 0.2260369058946481, "view_to_cart_rate": 0.2134428265820164, "cart_to_checkout_rate": 0.3967022308438409, "checkout_to_purchase_rate": 0.5574572127139364, "overall_seq_cvr": 0.0106693287993885, "overall_any_cvr": 0.0157700166903242, "cart_abandonment_rate": 0.7788554801163918, "checkout_abandonment_rate": 0.4425427872860635, "revenue_per_entity": 1.3062596515309863, "aov_per_purchase_event": 63.15460030165912, "users_check": 64109, "avg_sessions_per_user": 1.336, "avg_events_per_user": 15.98}, {"segment": "Referral", "visit": 40020, "view_item": 9443, "add_to_cart_seq": 1931, "begin_checkout_seq": 793, "purchase_seq": 455, "add_to_cart_any": 1933, "begin_checkout_any": 1575, "purchase_any": 744, "purchase_events": 956.0, "revenue_usd": 62070.0, "grain": "user", "dimension": "channel_group", "visit_to_view_rate": 0.2359570214892553, "view_to_cart_rate": 0.2044900984856507, "cart_to_checkout_rate": 0.4106680476437079, "checkout_to_purchase_rate": 0.5737704918032787, "overall_seq_cvr": 0.0113693153423288, "overall_any_cvr": 0.0185907046476761, "cart_abandonment_rate": 0.7643707923355774, "checkout_abandonment_rate": 0.4262295081967213, "revenue_per_entity": 1.550974512743628, "aov_per_purchase_event": 64.92677824267783, "users_check": 40020, "avg_sessions_per_user": 1.36, "avg_events_per_user": 16.6}, {"segment": "Other / Unclassified", "visit": 47101, "view_item": 10262, "add_to_cart_seq": 2120, "begin_checkout_seq": 849, "purchase_seq": 464, "add_to_cart_any": 2121, "begin_checkout_any": 1575, "purchase_any": 680, "purchase_events": 842.0, "revenue_usd": 52248.0, "grain": "user", "dimension": "channel_group", "visit_to_view_rate": 0.2178722320120591, "view_to_cart_rate": 0.2065874098616254, "cart_to_checkout_rate": 0.4004716981132075, "checkout_to_purchase_rate": 0.5465253239104829, "overall_seq_cvr": 0.0098511708880915, "overall_any_cvr": 0.014437060784272, "cart_abandonment_rate": 0.7811320754716982, "checkout_abandonment_rate": 0.4534746760895171, "revenue_per_entity": 1.1092758115538948, "aov_per_purchase_event": 62.05225653206651, "users_check": 47101, "avg_sessions_per_user": 1.295, "avg_events_per_user": 14.97}, {"segment": "Unattributed / Deleted", "visit": 2900, "view_item": 1249, "add_to_cart_seq": 308, "begin_checkout_seq": 150, "purchase_seq": 105, "add_to_cart_any": 308, "begin_checkout_any": 317, "purchase_any": 209, "purchase_events": 313.0, "revenue_usd": 22010.0, "grain": "user", "dimension": "channel_group", "visit_to_view_rate": 0.4306896551724138, "view_to_cart_rate": 0.2465972778222578, "cart_to_checkout_rate": 0.487012987012987, "checkout_to_purchase_rate": 0.7, "overall_seq_cvr": 0.0362068965517241, "overall_any_cvr": 0.0720689655172413, "cart_abandonment_rate": 0.6590909090909092, "checkout_abandonment_rate": 0.3, "revenue_per_entity": 7.589655172413793, "aov_per_purchase_event": 70.31948881789137, "users_check": 2900, "avg_sessions_per_user": 2.135, "avg_events_per_user": 36.75}, {"segment": "Paid Search (CPC)", "visit": 14282, "view_item": 3118, "add_to_cart_seq": 597, "begin_checkout_seq": 235, "purchase_seq": 136, "add_to_cart_any": 597, "begin_checkout_any": 463, "purchase_any": 218, "purchase_events": 266.0, "revenue_usd": 18321.0, "grain": "user", "dimension": "channel_group", "visit_to_view_rate": 0.2183167623582131, "view_to_cart_rate": 0.191468890314304, "cart_to_checkout_rate": 0.3936348408710218, "checkout_to_purchase_rate": 0.5787234042553191, "overall_seq_cvr": 0.0095224758437193, "overall_any_cvr": 0.0152639686318442, "cart_abandonment_rate": 0.7721943048576214, "checkout_abandonment_rate": 0.4212765957446809, "revenue_per_entity": 1.2828035289175186, "aov_per_purchase_event": 68.87593984962406, "users_check": 14282, "avg_sessions_per_user": 1.311, "avg_events_per_user": 15.12}], "rfm": [{"rfm_segment": "At-Risk Purchasers", "user_count": 1864, "purchaser_count": 1864, "total_purchase_events": 2088, "total_revenue": 141050.0, "avg_recency_days": 66.2837982832618, "avg_frequency": 1.1201716738197425, "avg_monetary": 75.6706008583691, "avg_sessions": 2.8916309012875536, "avg_events": 147.33798283261802, "pct_of_users": 0.6899768280314191, "pct_of_total_revenue": 38.94633661452653}, {"rfm_segment": "Occasional Purchasers", "user_count": 1049, "purchaser_count": 1049, "total_purchase_events": 1049, "total_revenue": 71730.0, "avg_recency_days": 39.79790276453765, "avg_frequency": 1.0, "avg_monetary": 68.37940896091516, "avg_sessions": 3.6663489037178265, "avg_events": 173.51096282173498, "pct_of_users": 0.3882970453889263, "pct_of_total_revenue": 19.80588958071597}, {"rfm_segment": "Champions / High-Value", "user_count": 248, "purchaser_count": 248, "total_purchase_events": 994, "total_revenue": 59987.0, "avg_recency_days": 39.61693548387097, "avg_frequency": 4.008064516129032, "avg_monetary": 241.88306451612905, "avg_sessions": 5.846774193548387, "avg_events": 334.36290322580646, "pct_of_users": 0.0917994921415192, "pct_of_total_revenue": 16.563444838678503}, {"rfm_segment": "Recent Purchasers", "user_count": 955, "purchaser_count": 955, "total_purchase_events": 955, "total_revenue": 52545.0, "avg_recency_days": 9.842931937172777, "avg_frequency": 1.0, "avg_monetary": 55.02094240837696, "avg_sessions": 3.7036649214659687, "avg_events": 171.43560209424083, "pct_of_users": 0.3535020765933504, "pct_of_total_revenue": 14.508580343213728}, {"rfm_segment": "Loyal Repeat Purchasers", "user_count": 303, "purchaser_count": 303, "total_purchase_events": 606, "total_revenue": 36853.0, "avg_recency_days": 34.04950495049505, "avg_frequency": 2.0, "avg_monetary": 121.62706270627062, "avg_sessions": 5.072607260726072, "avg_events": 247.03630363036305, "pct_of_users": 0.1121582504793562, "pct_of_total_revenue": 10.17574862286527}, {"rfm_segment": "Inactive / One-Time Browsers", "user_count": 178397, "purchaser_count": 0, "total_purchase_events": 0, "total_revenue": 0.0, "avg_recency_days": 43.70148040606064, "avg_frequency": 0.0, "avg_monetary": 0.0, "avg_sessions": 1.0, "avg_events": 5.032483730107569, "pct_of_users": 66.03529838536538, "pct_of_total_revenue": 0.0}, {"rfm_segment": "Engaged Non-Purchasers", "user_count": 87338, "purchaser_count": 0, "total_purchase_events": 0, "total_revenue": 0.0, "avg_recency_days": 47.10676910394101, "avg_frequency": 0.0, "avg_monetary": 0.0, "avg_sessions": 1.9003412031418168, "avg_events": 29.99448121092766, "pct_of_users": 32.32896792200005, "pct_of_total_revenue": 0.0}], "monthly_cohorts": [], "exp_ret7": [{"cohort": "itt_full", "abs_diff": -0.008201, "ci_95_low": -0.013282, "ci_95_high": -0.003121, "p_value": 0.00155425}, {"cohort": "excl_outlier", "abs_diff": -0.008183, "ci_95_low": -0.013263, "ci_95_high": -0.003103, "p_value": 0.00159177}, {"cohort": "excl_zero_rounds", "abs_diff": -0.008122, "ci_95_low": -0.013406, "ci_95_high": -0.002838, "p_value": 0.00258676}, {"cohort": "trimmed_top_1pct", "abs_diff": -0.008347, "ci_95_low": -0.013369, "ci_95_high": -0.003325, "p_value": 0.00112255}], "exp_itt": [{"cohort": "itt_full", "metric": "sample_ratio_mismatch", "metric_role": "diagnostic", "test_name": "chi_square_goodness_of_fit", "control_group": "gate_30", "treatment_group": "gate_40", "n_control": 44700, "n_treatment": 45489, "control_value": 0.495626, "treatment_value": 0.504374, "abs_diff": 0.008748, "rel_lift_pct": 1.7651, "ci_95_low": null, "ci_95_high": null, "test_statistic": 6.902405, "p_value": 0.00860799, "effect_size_type": "user_delta", "effect_size": 789.0, "achieved_power": null, "mde_80pct_abs": null, "notes": "SRM detected (p < 0.05); investigate randomization/logging pipeline.", "p_bonferroni": null, "p_holm": null, "significant_alpha_05": true, "significant_holm_05": null}, {"cohort": "itt_full", "metric": "retention_7", "metric_role": "primary", "test_name": "two_proportion_z_test", "control_group": "gate_30", "treatment_group": "gate_40", "n_control": 44700, "n_treatment": 45489, "control_value": 0.190201, "treatment_value": 0.182, "abs_diff": -0.008201, "rel_lift_pct": -4.3119, "ci_95_low": -0.013282, "ci_95_high": -0.003121, "test_statistic": -3.164359, "p_value": 0.00155425, "effect_size_type": "cohens_h", "effect_size": -0.021074, "achieved_power": 0.8858, "mde_80pct_abs": 0.007376, "notes": "Wald 95% CI for diff (gate_40 - gate_30); Cohen's h=-0.0211.", "p_bonferroni": 0.00466275, "p_holm": 0.00466275, "significant_alpha_05": true, "significant_holm_05": true}, {"cohort": "itt_full", "metric": "retention_7", "metric_role": "primary", "test_name": "bootstrap_diff_10000", "control_group": "gate_30", "treatment_group": "gate_40", "n_control": 44700, "n_treatment": 45489, "control_value": 0.190201, "treatment_value": 0.182, "abs_diff": -0.008213, "rel_lift_pct": -4.318, "ci_95_low": -0.013356, "ci_95_high": -0.003111, "test_statistic": 0.0008, "p_value": 0.0016, "effect_size_type": "prob_treat_gt_ctrl", "effect_size": 0.0008, "achieved_power": null, "mde_80pct_abs": null, "notes": "P(gate_40 > gate_30)=0.0800%; 95% percentile bootstrap CI.", "p_bonferroni": null, "p_holm": null, "significant_alpha_05": true, "significant_holm_05": null}, {"cohort": "itt_full", "metric": "retention_1", "metric_role": "secondary", "test_name": "two_proportion_z_test", "control_group": "gate_30", "treatment_group": "gate_40", "n_control": 44700, "n_treatment": 45489, "control_value": 0.448188, "treatment_value": 0.442283, "abs_diff": -0.005905, "rel_lift_pct": -1.3176, "ci_95_low": -0.012392, "ci_95_high": 0.000582, "test_statistic": -1.784086, "p_value": 0.07440966, "effect_size_type": "cohens_h", "effect_size": -0.011882, "achieved_power": 0.4303, "mde_80pct_abs": 0.009287, "notes": "Wald 95% CI for diff (gate_40 - gate_30); Cohen's h=-0.0119.", "p_bonferroni": 0.22322898, "p_holm": 0.10041762, "significant_alpha_05": false, "significant_holm_05": false}, {"cohort": "itt_full", "metric": "retention_1", "metric_role": "secondary", "test_name": "bootstrap_diff_10000", "control_group": "gate_30", "treatment_group": "gate_40", "n_control": 44700, "n_treatment": 45489, "control_value": 0.448188, "treatment_value": 0.442283, "abs_diff": -0.005911, "rel_lift_pct": -1.3188, "ci_95_low": -0.0125, "ci_95_high": 0.000653, "test_statistic": 0.0372, "p_value": 0.0744, "effect_size_type": "prob_treat_gt_ctrl", "effect_size": 0.0372, "achieved_power": null, "mde_80pct_abs": null, "notes": "P(gate_40 > gate_30)=3.7200%; 95% percentile bootstrap CI.", "p_bonferroni": null, "p_holm": null, "significant_alpha_05": false, "significant_holm_05": null}, {"cohort": "itt_full", "metric": "sum_gamerounds_mean", "metric_role": "secondary", "test_name": "welch_t_test", "control_group": "gate_30", "treatment_group": "gate_40", "n_control": 44700, "n_treatment": 45489, "control_value": 52.4563, "treatment_value": 51.2988, "abs_diff": -1.1575, "rel_lift_pct": -2.2066, "ci_95_low": -3.7197, "ci_95_high": 1.4047, "test_statistic": -0.885437, "p_value": 0.37592438, "effect_size_type": "cohens_d", "effect_size": -0.005916, "achieved_power": null, "mde_80pct_abs": null, "notes": "Welch's unequal-variance t-test on raw sum_gamerounds.", "p_bonferroni": null, "p_holm": null, "significant_alpha_05": false, "significant_holm_05": null}, {"cohort": "itt_full", "metric": "sum_gamerounds_log1p", "metric_role": "secondary", "test_name": "welch_t_test_log1p", "control_group": "gate_30", "treatment_group": "gate_40", "n_control": 44700, "n_treatment": 45489, "control_value": 2.88891, "treatment_value": 2.870742, "abs_diff": -0.018169, "rel_lift_pct": -1.8005, "ci_95_low": -0.037796, "ci_95_high": 0.001459, "test_statistic": -1.814246, "p_value": 0.06964323, "effect_size_type": "cohens_d_log1p", "effect_size": -0.012082, "achieved_power": null, "mde_80pct_abs": null, "notes": "Welch's t-test on log1p(sum_gamerounds); rel_lift_pct is geometric mean ratio - 1.", "p_bonferroni": null, "p_holm": null, "significant_alpha_05": false, "significant_holm_05": null}, {"cohort": "itt_full", "metric": "sum_gamerounds_rank", "metric_role": "secondary", "test_name": "mann_whitney_u", "control_group": "gate_30", "treatment_group": "gate_40", "n_control": 44700, "n_treatment": 45489, "control_value": 17.0, "treatment_value": 16.0, "abs_diff": -1.0, "rel_lift_pct": -5.8824, "ci_95_low": null, "ci_95_high": null, "test_statistic": 1009027049.5, "p_value": 0.05020881, "effect_size_type": "rank_biserial_r", "effect_size": -0.007527, "achieved_power": null, "mde_80pct_abs": null, "notes": "Two-sided Mann-Whitney U test; positive r favors gate_40.", "p_bonferroni": 0.15062643, "p_holm": 0.10041762, "significant_alpha_05": false, "significant_holm_05": false}, {"cohort": "itt_full", "metric": "sum_gamerounds_mean", "metric_role": "secondary", "test_name": "bootstrap_diff_10000", "control_group": "gate_30", "treatment_group": "gate_40", "n_control": 44700, "n_treatment": 45489, "control_value": 52.4563, "treatment_value": 51.2988, "abs_diff": -1.1578, "rel_lift_pct": -2.2072, "ci_95_low": -4.0251, "ci_95_high": 0.9594, "test_statistic": 0.1868, "p_value": 0.3736, "effect_size_type": "prob_treat_gt_ctrl", "effect_size": 0.1868, "achieved_power": null, "mde_80pct_abs": null, "notes": "P(gate_40 > gate_30)=18.6800%; 95% percentile bootstrap CI.", "p_bonferroni": null, "p_holm": null, "significant_alpha_05": false, "significant_holm_05": null}, {"cohort": "itt_full", "metric": "sum_gamerounds_median", "metric_role": "secondary", "test_name": "bootstrap_diff_10000", "control_group": "gate_30", "treatment_group": "gate_40", "n_control": 44700, "n_treatment": 45489, "control_value": 17.0, "treatment_value": 16.0, "abs_diff": -0.9241, "rel_lift_pct": -5.4356, "ci_95_low": -1.0, "ci_95_high": 0.0, "test_statistic": 0.0014, "p_value": 0.0028, "effect_size_type": "prob_treat_gt_ctrl", "effect_size": 0.0014, "achieved_power": null, "mde_80pct_abs": null, "notes": "P(gate_40 > gate_30)=0.1400%; 95% percentile bootstrap CI.", "p_bonferroni": null, "p_holm": null, "significant_alpha_05": true, "significant_holm_05": null}], "cc_itt": [{"cohort": "itt_full", "version": "gate_30", "n_users": 44700, "share_of_cohort": 0.495626, "zero_round_users": 1937, "zero_round_pct": 0.043333, "retention_1_count": 20034, "retention_1_rate": 0.448188, "retention_1_wilson_lo": 0.443582, "retention_1_wilson_hi": 0.452802, "retention_7_count": 8502, "retention_7_rate": 0.190201, "retention_7_wilson_lo": 0.18659, "retention_7_wilson_hi": 0.193866, "gamerounds_mean": 52.4563, "gamerounds_std": 256.7164, "gamerounds_median": 17.0, "gamerounds_iqr": 45.0, "gamerounds_p90": 135.0, "gamerounds_p99": 493.0, "gamerounds_max": 49854}, {"cohort": "itt_full", "version": "gate_40", "n_users": 45489, "share_of_cohort": 0.504374, "zero_round_users": 2057, "zero_round_pct": 0.04522, "retention_1_count": 20119, "retention_1_rate": 0.442283, "retention_1_wilson_lo": 0.437724, "retention_1_wilson_hi": 0.446851, "retention_7_count": 8279, "retention_7_rate": 0.182, "retention_7_wilson_lo": 0.178481, "retention_7_wilson_hi": 0.185573, "gamerounds_mean": 51.2988, "gamerounds_std": 103.2944, "gamerounds_median": 16.0, "gamerounds_iqr": 47.0, "gamerounds_p90": 134.0, "gamerounds_p99": 492.12, "gamerounds_max": 2640}]};
+
+const fmtUSD = v => "$" + Math.round(v).toLocaleString();
+const fmtNum = v => Math.round(v).toLocaleString();
+const fmtPct = v => (v * 100).toFixed(2) + "%";
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('nav button[role="tab"]').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+  });
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
+}
+
+document.querySelector('nav[role="tablist"]').addEventListener('keydown', e => {
+  const tabs = Array.from(document.querySelectorAll('nav button[role="tab"]'));
+  const idx = tabs.indexOf(document.activeElement);
+  if (idx === -1) return;
+  if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    const next = tabs[(idx + 1) % tabs.length];
+    next.focus();
+    next.click();
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+    prev.focus();
+    prev.click();
+  }
+});
+
+function renderDaily() {
+  const rows = DATA.daily;
+  const W = 740, H = 250, P = 40;
+  const maxY = Math.max(...rows.map(r => r.revenue_usd)) * 1.12;
+  const x = i => P + (i / (rows.length - 1)) * (W - P * 1.6);
+  const y = v => H - P - (v / maxY) * (H - P * 1.6);
+  const line = rows.map((r, i) => `${i===0?'M':'L'}${x(i).toFixed(1)},${y(r.revenue_usd).toFixed(1)}`).join(' ');
+  const ma = rows.map((r, i) => `${i===0?'M':'L'}${x(i).toFixed(1)},${y(r.revenue_7d_ma||0).toFixed(1)}`).join(' ');
+  let peakIdx = 0; rows.forEach((r,i) => { if (r.revenue_usd > rows[peakIdx].revenue_usd) peakIdx = i; });
+  const pk = rows[peakIdx];
+  document.getElementById('daily-svg').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;" role="img" aria-label="Daily observed revenue and 7-day moving average line chart">
+      <line x1="${P}" y1="${H-P}" x2="${W-20}" y2="${H-P}" stroke="#DADCE0" stroke-width="1"/>
+      <line x1="${P}" y1="${y(maxY/2)}" x2="${W-20}" y2="${y(maxY/2)}" stroke="#E1E3E4" stroke-dasharray="4"/>
+      <path d="${line}" fill="none" stroke="#8AB4F8" stroke-width="2"/>
+      <path d="${ma}" fill="none" stroke="#191C1D" stroke-width="2.2" stroke-dasharray="5,3"/>
+      <circle cx="${x(peakIdx)}" cy="${y(pk.revenue_usd)}" r="5" fill="#188038" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="${x(peakIdx)+10}" y="${y(pk.revenue_usd)+4}" font-size="12" font-weight="700" fill="#191C1D">${pk.date_day}: ${fmtUSD(pk.revenue_usd)}</text>
+      <text x="${P}" y="${H-14}" font-size="12" fill="#444748">${rows[0].date_day}</text>
+      <text x="${W-90}" y="${H-14}" font-size="12" fill="#444748">${rows[rows.length-1].date_day}</text>
+      <text x="2" y="${y(maxY/2)+4}" font-size="12" fill="#444748">${fmtUSD(maxY/2)}</text>
+    </svg>`;
+}
+
+function renderMonthly() {
+  const maxR = Math.max(...DATA.monthly.map(m => m.revenue));
+  document.getElementById('monthly-bars').innerHTML = DATA.monthly.map(m => `
+    <div class="bar-wrap">
+      <div class="bar-label">${m.year_month}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(m.revenue/maxR*100).toFixed(1)}%;background:${m.year_month==='2020-12'?'#188038':m.year_month==='2021-01'?'#9AA0A6':'#0B57D0'}"></div></div>
+      <div class="bar-val">${fmtUSD(m.revenue)}</div>
+    </div>`).join('');
+}
+
+function renderFunnel() {
+  const g = document.getElementById('funnel-grain').value;
+  const f = g === 'user' ? DATA.f_user : DATA.f_sess;
+  const stages = [
+    ['Visit (any event)', f.visit, '#0842A0'],
+    ['view_item', f.view_item, '#0B57D0'],
+    ['add_to_cart (seq)', f.add_to_cart_seq, '#1967D2'],
+    ['begin_checkout (seq)', f.begin_checkout_seq, '#8AB4F8'],
+    ['purchase (seq)', f.purchase_seq, '#188038'],
+  ];
+  document.getElementById('funnel-bars').innerHTML = stages.map(([lbl, cnt, col], idx) => {
+    const pct = (cnt / f.visit * 100).toFixed(2);
+    const step = idx === 0 ? '' : ` · ${(cnt / stages[idx-1][1] * 100).toFixed(1)}%`;
+    return `<div class="bar-wrap">
+      <div class="bar-label">${lbl}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(pct, 2)}%;background:${col}"></div></div>
+      <div class="bar-val" style="width:175px;">${fmtNum(cnt)} (${pct}%)${step}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderScenario() {
+  const pp = parseFloat(document.getElementById('uplift-slider').value);
+  document.getElementById('uplift-label').textContent = `+${pp.toFixed(1)} pp`;
+  const aov = 362165 / 5692;
+  const incPur = 5034 * (pp / 100);
+  const incRev = incPur * aov;
+  const pctLift = incRev / 362165 * 100;
+  document.getElementById('scenario-out').innerHTML = `
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div><div style="font-size:12px;color:#444748;font-weight:500;">Incremental purchases</div><div style="font-size:24px;font-weight:700;color:#191C1D;line-height:27px;">+${incPur.toFixed(1)}</div></div>
+      <div><div style="font-size:12px;color:#444748;font-weight:500;">Incremental rev (92d)</div><div style="font-size:24px;font-weight:700;color:#188038;line-height:27px;">+${fmtUSD(incRev)}</div></div>
+      <div><div style="font-size:12px;color:#444748;font-weight:500;">vs. baseline ($362,165)</div><div style="font-size:24px;font-weight:700;color:#0B57D0;line-height:27px;">+${pctLift.toFixed(2)}%</div></div>
+    </div>`;
+}
+
+function renderDevices() {
+  const rows = DATA.f_dev.map(d => `<tr><td style="text-transform:capitalize;"><strong>${d.segment}</strong></td><td>${fmtNum(d.visit)}</td><td>${fmtPct(d.overall_any_cvr)}</td><td>${fmtUSD(d.revenue_usd)}</td><td>$${d.revenue_per_entity.toFixed(2)}</td></tr>`).join('');
+  document.getElementById('device-table').innerHTML = `<table><thead><tr><th>Device</th><th>Users</th><th>Any CVR</th><th>Revenue</th><th>Rev/user</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function renderRFM() {
+  const rows = DATA.rfm.map(r => `<tr>
+    <td><strong>${r.rfm_segment}</strong></td>
+    <td>${fmtNum(r.user_count)}</td>
+    <td>${Number(r.pct_of_users).toFixed(2)}%</td>
+    <td>${fmtUSD(r.total_revenue)}</td>
+    <td><strong>${Number(r.pct_of_total_revenue).toFixed(2)}%</strong></td>
+    <td>$${Number(r.avg_monetary).toFixed(0)}</td>
+  </tr>`).join('');
+  document.getElementById('rfm-table').innerHTML = `<table><thead><tr><th>Segment</th><th>Users</th><th>% users</th><th>Revenue</th><th>% rev</th><th>Avg $</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function renderChannels() {
+  const excl = document.getElementById('excl-unattr').checked;
+  const rows = DATA.channels.filter(c => !excl || !c.segment.toLowerCase().includes('unattributed'));
+  const maxR = Math.max(...rows.map(r => r.revenue_usd));
+  document.getElementById('channel-bars').innerHTML = rows.map(c => `
+    <div class="bar-wrap">
+      <div class="bar-label">${c.segment}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(c.revenue_usd/maxR*100).toFixed(1)}%;background:${c.segment==='Referral'?'#188038':'#0B57D0'}"></div></div>
+      <div class="bar-val">${fmtUSD(c.revenue_usd)}</div>
+    </div>`).join('');
+  document.getElementById('channel-table').innerHTML = `<table><thead><tr><th>Channel</th><th>Users</th><th>Any CVR</th><th>Chk→Pur</th><th>Rev/user</th></tr></thead><tbody>` +
+    rows.map(c => `<tr><td><strong>${c.segment}</strong></td><td>${fmtNum(c.visit)}</td><td>${fmtPct(c.overall_any_cvr)}</td><td>${fmtPct(c.checkout_to_purchase_rate)}</td><td>$${c.revenue_per_entity.toFixed(2)}</td></tr>`).join('') + `</tbody></table>`;
+}
+
+function renderForest() {
+  const rows = DATA.exp_ret7;
+  const labels = {
+    itt_full: 'ITT full (n=90,189)',
+    excl_outlier: 'Excl. outlier',
+    excl_zero_rounds: 'Excl. 0-round',
+    trimmed_top_1pct: 'Trimmed top 1%'
+  };
+  const W = 540, H = 204, minX = -1.7, maxX = 0.35, padL = 148, padR = 24;
+  const sx = v => padL + ((v - minX) / (maxX - minX)) * (W - padL - padR);
+  const items = rows.map((r, i) => {
+    const y = 38 + i * 38;
+    const d = r.abs_diff * 100, lo = r.ci_95_low * 100, hi = r.ci_95_high * 100;
+    return `<text x="6" y="${y+4}" font-size="12" font-weight="500" fill="#191C1D">${labels[r.cohort] || r.cohort}</text>
+      <line x1="${sx(lo)}" y1="${y}" x2="${sx(hi)}" y2="${y}" stroke="#0B57D0" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="${sx(d)}" cy="${y}" r="5" fill="#0842A0" stroke="#FFFFFF" stroke-width="1.5"/>
+      <text x="${sx(hi)+8}" y="${y+4}" font-size="12" font-weight="500" fill="#444746">${d.toFixed(2)} pp (p=${r.p_value.toFixed(4)})</text>`;
+  }).join('');
+  document.getElementById('forest-svg').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;" role="img" aria-label="Sensitivity forest plot for retention_7 lift">
+      <line x1="${sx(0)}" y1="14" x2="${sx(0)}" y2="${H-28}" stroke="#5F6368" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="${sx(0)-22}" y="${H-10}" font-size="12" font-weight="500" fill="#3C4043">0.00 pp</text>
+      <text x="${sx(-1.0)-20}" y="${H-10}" font-size="12" fill="#444748">−1.0 pp</text>
+      ${items}
+    </svg>`;
+}
+
+renderDaily(); renderMonthly(); renderFunnel(); renderScenario(); renderDevices(); renderRFM(); renderChannels(); renderForest();
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+# GA4 BigQuery Event Export Schema - bigquery-public-data.ga4_obfuscated_sample_ecommerce
+
+Source: https://developers.google.com/analytics/bigquery/event-schema
+Dataset: bigquery-public-data.ga4_obfuscated_sample_ecommerce
+Table pattern: events_YYYYMMDD (one table per day)
+Date coverage: 2020-11-01 to 2021-01-31
+Status: Schema documented from official source. Data NOT acquired (BigQuery authentication pending).
+
+## Top-level columns
+
+| Column path | Data type | Mode | Description |
+|---|---|---|---|
+| event_date | STRING | NULLABLE | Date when the event was logged (YYYYMMDD) |
+| event_timestamp | INTEGER | NULLABLE | Time in microseconds (UTC) when event received |
+| event_name | STRING | NULLABLE | Name of the event |
+| event_value_in_usd | FLOAT | NULLABLE | Currency-converted value in USD |
+| event_bundle_sequence_id | INTEGER | NULLABLE | Sequential ID of the bundle |
+| event_server_timestamp_offset | INTEGER | NULLABLE | Timestamp offset between collection and upload |
+| user_pseudo_id | STRING | NULLABLE | Pseudonymous id for the user |
+| user_id | STRING | NULLABLE | Unique ID assigned to user |
+| user_first_touch_timestamp | INTEGER | NULLABLE | Time when user first opened app/site |
+| is_active_user | BOOLEAN | NULLABLE | Whether user was active in the calendar day |
+| stream_id | STRING | NULLABLE | Numeric ID of the data stream |
+| platform | STRING | NULLABLE | Platform: Web, IOS, or Android |
+| privacy_info.ads_storage | STRING | NULLABLE | Ad targeting enabled: Yes/No/Unset |
+| privacy_info.analytics_storage | STRING | NULLABLE | Analytics storage enabled: Yes/No/Unset |
+| privacy_info.uses_transient_token | STRING | NULLABLE | Transient token usage: Yes/No/Unset |
+
+## event_params RECORD (repeated)
+
+| Column path | Data type | Mode | Description |
+|---|---|---|---|
+| event_params.key | STRING | NULLABLE | Name of the event parameter |
+| event_params.value.string_value | STRING | NULLABLE | String value of event parameter |
+| event_params.value.int_value | INTEGER | NULLABLE | Integer value of event parameter |
+| event_params.value.double_value | FLOAT | NULLABLE | Double value of event parameter |
+| event_params.value.float_value | FLOAT | NULLABLE | Float value of event parameter |
+
+## user_properties RECORD (repeated)
+
+| Column path | Data type | Mode | Description |
+|---|---|---|---|
+| user_properties.key | STRING | NULLABLE | Name of the user property |
+| user_properties.value.string_value | STRING | NULLABLE | String value of user property |
+| user_properties.value.int_value | INTEGER | NULLABLE | Integer value of user property |
+| user_properties.value.double_value | FLOAT | NULLABLE | Double value of user property |
+| user_properties.value.float_value | FLOAT | NULLABLE | Float value of user property |
+| user_properties.value.set_timestamp_micros | INTEGER | NULLABLE | Time property was last set |
+
+## user_ltv RECORD
+
+| Column path | Data type | Mode | Description |
+|---|---|---|---|
+| user_ltv.revenue | FLOAT | NULLABLE | Lifetime value revenue |
+| user_ltv.currency | STRING | NULLABLE | Lifetime value currency |
+
+## device RECORD
+
+| Column path | Data type | Mode | Description |
+|---|---|---|---|
+| device.category | STRING | NULLABLE | Device category: mobile/tablet/desktop |
+| device.mobile_brand_name | STRING | NULLABLE | Device brand name |
+| device.mobile_model_name | STRING | NULLABLE | Device model name |
+| device.mobile_marketing_name | STRING | NULLABLE | Device marketing name |
+| device.mobile_os_hardware_model | STRING | NULLABLE | OS hardware model |
+| device.operating_system | STRING | NULLABLE | Operating system |
+| device.operating_system_version | STRING | NULLABLE | OS version |
+| device.vendor_id | STRING | NULLABLE | IDFV |
+| device.advertising_id | STRING | NULLABLE | Advertising ID/IDFA |
+| device.language | STRING | NULLABLE | OS language |
+| device.time_zone_offset_seconds | INTEGER | NULLABLE | Offset from GMT in seconds |
+| device.is_limited_ad_tracking | BOOLEAN | NULLABLE | Limit ad tracking setting |
+| device.web_info.browser | STRING | NULLABLE | Browser name |
+| device.web_info.browser_version | STRING | NULLABLE | Browser version |
+| device.web_info.hostname | STRING | NULLABLE | Hostname |
+
+## geo RECORD
+
+| Column path | Data type | Mode | Description |
+|---|---|---|---|
+| geo.continent | STRING | NULLABLE | Continent |
+| geo.sub_continent | STRING | NULLABLE | Subcontinent |
+| geo.country | STRING | NULLABLE | Country |
+| geo.region | STRING | NULLABLE | Region |
+| geo.metro | STRING | NULLABLE | Metro |
+| geo.city | STRING | NULLABLE | City |
+
+## traffic_source RECORD
+
+| Column path | Data type | Mode | Description |
+|---|---|---|---|
+| traffic_source.name | STRING | NULLABLE | Campaign that first acquired user |
+| traffic_source.medium | STRING | NULLABLE | Medium that first acquired user |
+| traffic_source.source | STRING | NULLABLE | Network that first acquired user |
+
+## ecommerce RECORD
+
+| Column path | Data type | Mode | Description |
+|---|---|---|---|
+| ecommerce.total_item_quantity | INTEGER | NULLABLE | Total number of items |
+| ecommerce.purchase_revenue_in_usd | FLOAT | NULLABLE | Purchase revenue in USD |
+| ecommerce.purchase_revenue | FLOAT | NULLABLE | Purchase revenue in local currency |
+| ecommerce.refund_value_in_usd | FLOAT | NULLABLE | Refund value in USD |
+| ecommerce.refund_value | FLOAT | NULLABLE | Refund value in local currency |
+| ecommerce.shipping_value_in_usd | FLOAT | NULLABLE | Shipping cost in USD |
+| ecommerce.shipping_value | FLOAT | NULLABLE | Shipping cost in local currency |
+| ecommerce.tax_value_in_usd | FLOAT | NULLABLE | Tax value in USD |
+| ecommerce.tax_value | FLOAT | NULLABLE | Tax value in local currency |
+| ecommerce.transaction_id | STRING | NULLABLE | Transaction ID |
+| ecommerce.unique_items | INTEGER | NULLABLE | Number of unique items |
+
+## items RECORD (repeated)
+
+| Column path | Data type | Mode | Description |
+|---|---|---|---|
+| items.item_id | STRING | NULLABLE | Item ID |
+| items.item_name | STRING | NULLABLE | Item name |
+| items.item_brand | STRING | NULLABLE | Item brand |
+| items.item_variant | STRING | NULLABLE | Item variant |
+| items.item_category | STRING | NULLABLE | Item category |
+| items.item_category2 | STRING | NULLABLE | Item sub-category |
+| items.item_category3 | STRING | NULLABLE | Item sub-category |
+| items.item_category4 | STRING | NULLABLE | Item sub-category |
+| items.item_category5 | STRING | NULLABLE | Item sub-category |
+| items.price_in_usd | FLOAT | NULLABLE | Item price in USD |
+| items.price | FLOAT | NULLABLE | Item price in local currency |
+| items.quantity | INTEGER | NULLABLE | Item quantity |
+| items.item_revenue_in_usd | FLOAT | NULLABLE | Item revenue in USD |
+| items.item_revenue | FLOAT | NULLABLE | Item revenue in local currency |
+| items.item_refund_in_usd | FLOAT | NULLABLE | Item refund in USD |
+| items.item_refund | FLOAT | NULLABLE | Item refund in local currency |
+| items.coupon | STRING | NULLABLE | Coupon code |
+| items.affiliation | STRING | NULLABLE | Product affiliation |
+| items.location_id | STRING | NULLABLE | Location associated with item |
+| items.item_list_id | STRING | NULLABLE | Item list ID |
+| items.item_list_name | STRING | NULLABLE | Item list name |
+| items.promotion_id | STRING | NULLABLE | Promotion ID |
+| items.promotion_name | STRING | NULLABLE | Promotion name |
+| items.creative_name | STRING | NULLABLE | Creative name |
+| items.creative_slot | STRING | NULLABLE | Creative slot |
+
+## Collected traffic source (manual/UTM)
+
+| Column path | Data type | Mode | Description |
+|---|---|---|---|
+| collected_traffic_source.manual_campaign_id | STRING | NULLABLE | utm_id |
+| collected_traffic_source.manual_campaign_name | STRING | NULLABLE | utm_campaign |
+| collected_traffic_source.manual_source | STRING | NULLABLE | utm_source |
+| collected_traffic_source.manual_medium | STRING | NULLABLE | utm_medium |
+| collected_traffic_source.manual_term | STRING | NULLABLE | utm_term |
+| collected_traffic_source.manual_content | STRING | NULLABLE | utm_content |
+| collected_traffic_source.manual_creative_format | STRING | NULLABLE | utm_creative_format |
+| collected_traffic_source.manual_marketing_tactic | STRING | NULLABLE | utm_marketing_tactic |
+| collected_traffic_source.gclid | STRING | NULLABLE | Google click identifier |
+
+## Known obfuscation / limitations
+
+- Certain fields contain placeholder values including `<Other>`, `NULL`, and `''`
+- Internal consistency may be somewhat limited due to obfuscation
+- Not comparable to Google Analytics Demo Account (different data)
+- BigQuery Sandbox has no intraday import; additional limits apply
+
+## Relevant event names for GrowthLens analytics
+
+- page_view
+- session_start
+- first_visit / first_open
+- add_to_cart
+- begin_checkout
+- purchase / in_app_purchase
+- view_item
+- view_item_list
+- select_item
+- refund

@@ -1,0 +1,11 @@
+[sqlfluff]
+dialect = duckdb
+max_line_length = 120
+# Exclude DuckDB struct/lambda false positives and non-critical style rules
+exclude_rules = RF03,RF04,LT05,ST06,AL09
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = consistent
+
+[sqlfluff:rules:capitalisation.identifiers]
+extended_capitalisation_policy = consistent

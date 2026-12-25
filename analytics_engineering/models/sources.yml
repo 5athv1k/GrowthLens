@@ -1,0 +1,63 @@
+version: 2
+
+sources:
+  - name: growthlens_raw
+    description: >
+      Raw source tables loaded into DuckDB (database/growthlens.duckdb, schema main).
+      GA4 e-commerce data and Cookie Cats A/B test data are strictly independent
+      and must NEVER be joined.
+    schema: main
+    tables:
+      - name: raw_ga4_events
+        description: >
+          Google Analytics 4 obfuscated e-commerce sample export
+          (bigquery-public-data.ga4_obfuscated_sample_ecommerce,
+          2020-11-01 to 2021-01-31, 92 daily tables, 4,295,584 events).
+        columns:
+          - name: event_date
+            description: Event date in YYYYMMDD string format.
+            tests:
+              - not_null
+          - name: event_timestamp
+            description: Event timestamp in microseconds since Unix epoch (UTC).
+            tests:
+              - not_null
+          - name: event_name
+            description: GA4 event name (e.g., page_view, view_item, purchase).
+            tests:
+              - not_null
+          - name: user_pseudo_id
+            description: Pseudonymous visitor identifier (device/cookie level).
+            tests:
+              - not_null
+
+      - name: raw_cookie_cats
+        description: >
+          Cookie Cats mobile game A/B test dataset (Tactile Entertainment,
+          90,189 players, gate_30 control vs gate_40 treatment). Standalone
+          experimentation dataset strictly isolated from GA4.
+        columns:
+          - name: userid
+            description: Unique player identifier.
+            tests:
+              - unique
+              - not_null
+          - name: version
+            description: Experiment arm assignment (gate_30 or gate_40).
+            tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: ['gate_30', 'gate_40']
+          - name: sum_gamerounds
+            description: Total game rounds played during the first 14 days.
+            tests:
+              - not_null
+          - name: retention_1
+            description: Whether the player returned 1 day after install.
+            tests:
+              - not_null
+          - name: retention_7
+            description: Whether the player returned 7 days after install.
+            tests:
+              - not_null

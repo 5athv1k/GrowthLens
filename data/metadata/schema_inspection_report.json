@@ -1,0 +1,401 @@
+{
+  "experiments": {
+    "cookie_cats.csv": {
+      "file": "data/raw/experiments/cookie_cats.csv",
+      "row_count": 90189,
+      "column_count": 5,
+      "columns": {
+        "userid": {
+          "dtype": "int64",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 90189
+        },
+        "version": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "sum_gamerounds": {
+          "dtype": "int64",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 942
+        },
+        "retention_1": {
+          "dtype": "bool",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "retention_7": {
+          "dtype": "bool",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        }
+      },
+      "sample": [
+        {
+          "userid": 116,
+          "version": "gate_30",
+          "sum_gamerounds": 3,
+          "retention_1": false,
+          "retention_7": false
+        },
+        {
+          "userid": 337,
+          "version": "gate_30",
+          "sum_gamerounds": 38,
+          "retention_1": true,
+          "retention_7": false
+        },
+        {
+          "userid": 377,
+          "version": "gate_40",
+          "sum_gamerounds": 165,
+          "retention_1": true,
+          "retention_7": false
+        }
+      ]
+    }
+  },
+  "ga4": {
+    "ga4_events_202011.parquet": {
+      "file": "data/raw/ga4/ga4_events_202011.parquet",
+      "row_count": 1472712,
+      "column_count": 23,
+      "distinct_dates": 30,
+      "min_event_date": "20201101",
+      "max_event_date": "20201130",
+      "distinct_users": 79421,
+      "columns": {
+        "event_date": {
+          "arrow_type": "string",
+          "nullable": true
+        },
+        "event_timestamp": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "event_name": {
+          "arrow_type": "string",
+          "nullable": true
+        },
+        "event_params": {
+          "arrow_type": "list<element: struct<key: string, value: struct<string_value: string, int_value: int64, float_value: double, double_value: double>>>",
+          "nullable": false
+        },
+        "event_previous_timestamp": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "event_value_in_usd": {
+          "arrow_type": "double",
+          "nullable": true
+        },
+        "event_bundle_sequence_id": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "event_server_timestamp_offset": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "user_id": {
+          "arrow_type": "string",
+          "nullable": true
+        },
+        "user_pseudo_id": {
+          "arrow_type": "string",
+          "nullable": true
+        },
+        "privacy_info": {
+          "arrow_type": "struct<analytics_storage: int64, ads_storage: int64, uses_transient_token: string>",
+          "nullable": true
+        },
+        "user_properties": {
+          "arrow_type": "list<element: struct<key: int64, value: struct<string_value: int64, int_value: int64, float_value: int64, double_value: int64, set_timestamp_micros: int64>>>",
+          "nullable": false
+        },
+        "user_first_touch_timestamp": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "user_ltv": {
+          "arrow_type": "struct<revenue: double, currency: string>",
+          "nullable": true
+        },
+        "device": {
+          "arrow_type": "struct<category: string, mobile_brand_name: string, mobile_model_name: string, mobile_marketing_name: string, mobile_os_hardware_model: int64, operating_system: string, operating_system_version: string, vendor_id: int64, advertising_id: int64, language: string, is_limited_ad_tracking: string, time_zone_offset_seconds: int64, web_info: struct<browser: string, browser_version: string>>",
+          "nullable": true
+        },
+        "geo": {
+          "arrow_type": "struct<continent: string, sub_continent: string, country: string, region: string, city: string, metro: string>",
+          "nullable": true
+        },
+        "app_info": {
+          "arrow_type": "struct<id: string, version: string, install_store: string, firebase_app_id: string, install_source: string>",
+          "nullable": true
+        },
+        "traffic_source": {
+          "arrow_type": "struct<medium: string, name: string, source: string>",
+          "nullable": true
+        },
+        "stream_id": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "platform": {
+          "arrow_type": "string",
+          "nullable": true
+        },
+        "event_dimensions": {
+          "arrow_type": "struct<hostname: string>",
+          "nullable": true
+        },
+        "ecommerce": {
+          "arrow_type": "struct<total_item_quantity: int64, purchase_revenue_in_usd: double, purchase_revenue: double, refund_value_in_usd: double, refund_value: double, shipping_value_in_usd: double, shipping_value: double, tax_value_in_usd: double, tax_value: double, unique_items: int64, transaction_id: string>",
+          "nullable": true
+        },
+        "items": {
+          "arrow_type": "list<element: struct<item_id: string, item_name: string, item_brand: string, item_variant: string, item_category: string, item_category2: string, item_category3: string, item_category4: string, item_category5: string, price_in_usd: double, price: double, quantity: int64, item_revenue_in_usd: double, item_revenue: double, item_refund_in_usd: double, item_refund: double, coupon: string, affiliation: string, location_id: string, item_list_id: string, item_list_name: string, item_list_index: string, promotion_id: string, promotion_name: string, creative_name: string, creative_slot: string>>",
+          "nullable": false
+        }
+      }
+    },
+    "ga4_events_202012.parquet": {
+      "file": "data/raw/ga4/ga4_events_202012.parquet",
+      "row_count": 1612725,
+      "column_count": 23,
+      "distinct_dates": 31,
+      "min_event_date": "20201201",
+      "max_event_date": "20201231",
+      "distinct_users": 104315,
+      "columns": {
+        "event_date": {
+          "arrow_type": "string",
+          "nullable": true
+        },
+        "event_timestamp": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "event_name": {
+          "arrow_type": "string",
+          "nullable": true
+        },
+        "event_params": {
+          "arrow_type": "list<element: struct<key: string, value: struct<string_value: string, int_value: int64, float_value: double, double_value: double>>>",
+          "nullable": false
+        },
+        "event_previous_timestamp": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "event_value_in_usd": {
+          "arrow_type": "double",
+          "nullable": true
+        },
+        "event_bundle_sequence_id": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "event_server_timestamp_offset": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "user_id": {
+          "arrow_type": "string",
+          "nullable": true
+        },
+        "user_pseudo_id": {
+          "arrow_type": "string",
+          "nullable": true
+        },
+        "privacy_info": {
+          "arrow_type": "struct<analytics_storage: int64, ads_storage: int64, uses_transient_token: string>",
+          "nullable": true
+        },
+        "user_properties": {
+          "arrow_type": "list<element: struct<key: int64, value: struct<string_value: int64, int_value: int64, float_value: int64, double_value: int64, set_timestamp_micros: int64>>>",
+          "nullable": false
+        },
+        "user_first_touch_timestamp": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "user_ltv": {
+          "arrow_type": "struct<revenue: double, currency: string>",
+          "nullable": true
+        },
+        "device": {
+          "arrow_type": "struct<category: string, mobile_brand_name: string, mobile_model_name: string, mobile_marketing_name: string, mobile_os_hardware_model: int64, operating_system: string, operating_system_version: string, vendor_id: int64, advertising_id: int64, language: string, is_limited_ad_tracking: string, time_zone_offset_seconds: int64, web_info: struct<browser: string, browser_version: string>>",
+          "nullable": true
+        },
+        "geo": {
+          "arrow_type": "struct<continent: string, sub_continent: string, country: string, region: string, city: string, metro: string>",
+          "nullable": true
+        },
+        "app_info": {
+          "arrow_type": "struct<id: string, version: string, install_store: string, firebase_app_id: string, install_source: string>",
+          "nullable": true
+        },
+        "traffic_source": {
+          "arrow_type": "struct<medium: string, name: string, source: string>",
+          "nullable": true
+        },
+        "stream_id": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "platform": {
+          "arrow_type": "string",
+          "nullable": true
+        },
+        "event_dimensions": {
+          "arrow_type": "struct<hostname: string>",
+          "nullable": true
+        },
+        "ecommerce": {
+          "arrow_type": "struct<total_item_quantity: int64, purchase_revenue_in_usd: double, purchase_revenue: double, refund_value_in_usd: double, refund_value: double, shipping_value_in_usd: double, shipping_value: double, tax_value_in_usd: double, tax_value: double, unique_items: int64, transaction_id: string>",
+          "nullable": true
+        },
+        "items": {
+          "arrow_type": "list<element: struct<item_id: string, item_name: string, item_brand: string, item_variant: string, item_category: string, item_category2: string, item_category3: string, item_category4: string, item_category5: string, price_in_usd: double, price: double, quantity: int64, item_revenue_in_usd: double, item_revenue: double, item_refund_in_usd: double, item_refund: double, coupon: string, affiliation: string, location_id: string, item_list_id: string, item_list_name: string, item_list_index: string, promotion_id: string, promotion_name: string, creative_name: string, creative_slot: string>>",
+          "nullable": false
+        }
+      }
+    },
+    "ga4_events_202101.parquet": {
+      "file": "data/raw/ga4/ga4_events_202101.parquet",
+      "row_count": 1210147,
+      "column_count": 23,
+      "distinct_dates": 31,
+      "min_event_date": "20210101",
+      "max_event_date": "20210131",
+      "distinct_users": 94790,
+      "columns": {
+        "event_date": {
+          "arrow_type": "string",
+          "nullable": true
+        },
+        "event_timestamp": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "event_name": {
+          "arrow_type": "string",
+          "nullable": true
+        },
+        "event_params": {
+          "arrow_type": "list<element: struct<key: string, value: struct<string_value: string, int_value: int64, float_value: double, double_value: double>>>",
+          "nullable": false
+        },
+        "event_previous_timestamp": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "event_value_in_usd": {
+          "arrow_type": "double",
+          "nullable": true
+        },
+        "event_bundle_sequence_id": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "event_server_timestamp_offset": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "user_id": {
+          "arrow_type": "string",
+          "nullable": true
+        },
+        "user_pseudo_id": {
+          "arrow_type": "string",
+          "nullable": true
+        },
+        "privacy_info": {
+          "arrow_type": "struct<analytics_storage: int64, ads_storage: int64, uses_transient_token: string>",
+          "nullable": true
+        },
+        "user_properties": {
+          "arrow_type": "list<element: struct<key: int64, value: struct<string_value: int64, int_value: int64, float_value: int64, double_value: int64, set_timestamp_micros: int64>>>",
+          "nullable": false
+        },
+        "user_first_touch_timestamp": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "user_ltv": {
+          "arrow_type": "struct<revenue: double, currency: string>",
+          "nullable": true
+        },
+        "device": {
+          "arrow_type": "struct<category: string, mobile_brand_name: string, mobile_model_name: string, mobile_marketing_name: string, mobile_os_hardware_model: int64, operating_system: string, operating_system_version: string, vendor_id: int64, advertising_id: int64, language: string, is_limited_ad_tracking: string, time_zone_offset_seconds: int64, web_info: struct<browser: string, browser_version: string>>",
+          "nullable": true
+        },
+        "geo": {
+          "arrow_type": "struct<continent: string, sub_continent: string, country: string, region: string, city: string, metro: string>",
+          "nullable": true
+        },
+        "app_info": {
+          "arrow_type": "struct<id: string, version: string, install_store: string, firebase_app_id: string, install_source: string>",
+          "nullable": true
+        },
+        "traffic_source": {
+          "arrow_type": "struct<medium: string, name: string, source: string>",
+          "nullable": true
+        },
+        "stream_id": {
+          "arrow_type": "int64",
+          "nullable": true
+        },
+        "platform": {
+          "arrow_type": "string",
+          "nullable": true
+        },
+        "event_dimensions": {
+          "arrow_type": "struct<hostname: string>",
+          "nullable": true
+        },
+        "ecommerce": {
+          "arrow_type": "struct<total_item_quantity: int64, purchase_revenue_in_usd: double, purchase_revenue: double, refund_value_in_usd: double, refund_value: double, shipping_value_in_usd: double, shipping_value: double, tax_value_in_usd: double, tax_value: double, unique_items: int64, transaction_id: string>",
+          "nullable": true
+        },
+        "items": {
+          "arrow_type": "list<element: struct<item_id: string, item_name: string, item_brand: string, item_variant: string, item_category: string, item_category2: string, item_category3: string, item_category4: string, item_category5: string, price_in_usd: double, price: double, quantity: int64, item_revenue_in_usd: double, item_revenue: double, item_refund_in_usd: double, item_refund: double, coupon: string, affiliation: string, location_id: string, item_list_id: string, item_list_name: string, item_list_index: string, promotion_id: string, promotion_name: string, creative_name: string, creative_slot: string>>",
+          "nullable": false
+        }
+      }
+    }
+  },
+  "raw_root": {
+    "ab_experiment.csv": {
+      "file": "data/raw/ab_experiment.csv",
+      "row_count": 0,
+      "column_count": 0,
+      "empty_placeholder": true
+    },
+    "orders.csv": {
+      "file": "data/raw/orders.csv",
+      "row_count": 0,
+      "column_count": 0,
+      "empty_placeholder": true
+    },
+    "user_events.csv": {
+      "file": "data/raw/user_events.csv",
+      "row_count": 0,
+      "column_count": 0,
+      "empty_placeholder": true
+    },
+    "users.csv": {
+      "file": "data/raw/users.csv",
+      "row_count": 0,
+      "column_count": 0,
+      "empty_placeholder": true
+    }
+  }
+}
